@@ -34,7 +34,7 @@ const config: Config = {
       {
         docs: {
           sidebarPath: "./sidebars.ts",
-          editUrl: "https://github.com/JaViLuMa/isometric-docs/tree/main/",
+          editUrl: "https://github.com/JaViLuMa/isometric-docs/tree/master/",
           remarkPlugins: [[npm2yarn, { sync: true }]],
         },
         blog: false,
