@@ -1,0 +1,73 @@
+---
+title: IsometricBall
+description: A ball shaded from a single color.
+---
+
+import { ballSample } from "@site/src/features/examples/samples/ball";
+
+`IsometricBall` draws a ball that rests on the floor. The highlight and the darker side are mixed from its `color`.
+
+<Framework id="react">
+
+```tsx
+import { IsometricBall } from "isometric-react/isometric-ball";
+```
+
+</Framework>
+
+<Framework id="angular">
+
+```ts
+import { IsometricBall } from "isometric-angular/isometric-ball";
+```
+
+The selector is the `isometric-ball` attribute.
+
+</Framework>
+
+<Example sample={ballSample} />
+
+The amber ball rests on the floor, so its shadow has a `distance` of 0. The blue ball has an `elevation` of 6, which lifts it by 3rem, and its shadow has a `distance` of 3 to reach the floor.
+
+## Where to put a ball
+
+Put balls directly inside [Isometric](./isometric.mdx) or on a plane that lies flat.
+
+A ball is drawn as a circle that faces the viewer. Walls and rotating shapes turn everything inside them, so a ball in there looks squashed. That's also why balls have no `rotation` option.
+
+## Options
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `number` or `string` | required | The diameter. Percentages don't work here. |
+| `color` | `string` | `"#000"` | The color of the ball. |
+| `position` | `Position` | | Where the ball is and how high it [floats](../guides/positioning.mdx). |
+| `shadow` | `Shadow` | | A [shadow](../guides/shadows.mdx) under the ball. |
+| `shadowAnimation` | `ShadowAnimation` | | A shadow that [moves](../guides/shadow-animations.mdx). |
+
+Balls have no `border`, `edge` or `rotation` option.
+
+<Framework id="react">
+
+`IsometricBall` also takes `as` to [change its element](../guides/html-elements.mdx), plus every prop of that element.
+
+</Framework>
+
+## Style a ball with CSS
+
+The ball is the `::before` of its element. The element itself lies on the floor below, so a `background` or `border` on it shows up there. To change the ball, style the `::before`:
+
+```css
+.ball:hover::before {
+  filter: brightness(1.1);
+}
+```
+
+Browsers give buttons a border and a background. Remove both when a ball is a `button`:
+
+```css
+.ball {
+  border: 0;
+  background: none;
+}
+```

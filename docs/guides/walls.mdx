@@ -22,6 +22,8 @@ Shapes inside a wall are placed on its surface. `top` is measured from the top o
 
 A wall's own `shadow` and `edge` go behind the wall instead of onto the floor. `rotation` turns a wall on its surface, like a wheel mounted on it.
 
+Don't put [balls](../components/isometric-ball.mdx#where-to-put-a-ball) on a wall, because they look squashed there.
+
 ## Ceilings
 
 A ceiling is an ordinary plane raised to the top of the walls. Because a shape rises by [half of its elevation](./positioning.mdx#elevation), walls with a `height` of 6 need a ceiling with an `elevation` of 12.

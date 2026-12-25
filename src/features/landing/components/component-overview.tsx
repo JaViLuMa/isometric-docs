@@ -1,6 +1,7 @@
 import Link from "@docusaurus/Link";
 import Heading from "@theme/Heading";
 import { Isometric } from "isometric-react/isometric";
+import { IsometricBall } from "isometric-react/isometric-ball";
 import { IsometricGrid } from "isometric-react/isometric-grid";
 import { IsometricPlane } from "isometric-react/isometric-plane";
 import { Block } from "./block";
@@ -43,6 +44,20 @@ const components = [
         position={{ top: -3, left: -3 }}
         size={1.5}
         sizeMultiplier={{ width: 4, height: 4 }}
+      />
+    ),
+  },
+  {
+    name: "IsometricBall",
+    path: "/docs/components/isometric-ball",
+    description:
+      "A ball shaded from one color. Rest it on the floor or let it float above its shadow.",
+    scene: (
+      <IsometricBall
+        color="#9ec5fe"
+        position={{ top: -0.5, left: -0.5 }}
+        shadow={{ distance: 0, spacingX: 0, spacingY: 0 }}
+        size={4}
       />
     ),
   },

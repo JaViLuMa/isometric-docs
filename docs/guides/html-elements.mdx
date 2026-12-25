@@ -21,13 +21,13 @@ Every component attaches to an element you write yourself, so you choose the ele
 
 <Example sample={htmlElementsSample} />
 
-Browsers give some elements their own borders, padding and fonts. Reset those in your CSS if they get in the way.
+Browsers give some elements their own borders, padding and fonts. Reset those in your CSS if they get in the way. A ball that is a `button` [needs that](../components/isometric-ball.mdx#style-a-ball-with-css), because the button's border and background show up on the floor below it.
 
 <Framework id="react">
 
 `ref` points to the rendered element, and its type follows `as`. You can also pass a component, such as a router's link. It has to put the `className`, `style` and `children` it receives on its element.
 
-`as` works on `Isometric`, all three shapes and `IsometricCube.Side`.
+`as` works on `Isometric`, every shape and `IsometricCube.Side`.
 
 </Framework>
 
