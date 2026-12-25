@@ -1,0 +1,40 @@
+---
+title: HTML elements
+description: Turn buttons, links and sections into shapes.
+---
+
+import { htmlElementsSample } from "@site/src/features/examples/samples/html-elements";
+
+Shapes don't have to be `div` elements. A plane that does something when it's clicked should be a `button`, and one that leads somewhere should be a link, so that keyboards and screen readers can use them.
+
+<Framework id="react">
+
+Every component has an `as` prop that sets its element. The component then accepts that element's props, and TypeScript checks them.
+
+</Framework>
+
+<Framework id="angular">
+
+Every component attaches to an element you write yourself, so you choose the element by writing it. Native attributes and event bindings stay as they are.
+
+</Framework>
+
+<Example sample={htmlElementsSample} />
+
+Browsers give some elements their own borders, padding and fonts. Reset those in your CSS if they get in the way.
+
+<Framework id="react">
+
+`ref` points to the rendered element, and its type follows `as`. You can also pass a component, such as a router's link. It has to put the `className`, `style` and `children` it receives on its element.
+
+`as` works on `Isometric`, all three shapes and `IsometricCube.Side`.
+
+</Framework>
+
+<Framework id="angular">
+
+Other directives can go on the same element, so `<a isometric-plane routerLink="/levels/1">` is a plane that is also a router link.
+
+Pick an element that can have content. The components put their content inside it, which rules out elements such as `img` and `input`.
+
+</Framework>

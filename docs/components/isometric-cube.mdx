@@ -1,0 +1,98 @@
+---
+title: IsometricCube
+description: A box with up to six sides that you fill yourself.
+---
+
+import { cubeSample } from "@site/src/features/examples/samples/cube";
+import { openBoxSample } from "@site/src/features/examples/samples/open-box";
+
+`IsometricCube` draws a box. You add the sides you want to see and decide what goes on them.
+
+<Framework id="react">
+
+```tsx
+import { IsometricCube } from "isometric-react/isometric-cube";
+```
+
+The sides are `IsometricCube.Side`, which comes with the same import.
+
+</Framework>
+
+<Framework id="angular">
+
+```ts
+import {
+  IsometricCube,
+  IsometricCubeSide,
+} from "isometric-angular/isometric-cube";
+```
+
+The selector is the `isometric-cube` attribute. `IsometricCubeSide` is a directive that turns an element inside the cube into a side.
+
+</Framework>
+
+<Example sample={cubeSample} />
+
+## Sides
+
+There are six sides: `top`, `front-left`, `front-right`, `bottom`, `back-left` and `back-right`. The first three face the viewer, and they are all you need for a solid box.
+
+Sides have no background of their own, so give each one a background. Three shades of one color, lightest on top, read as light falling on the box.
+
+Leave out the front sides to look inside. This box has only a bottom and two back sides:
+
+<Example sample={openBoxSample} />
+
+<Framework id="react">
+
+`IsometricCube.Side` renders nothing when it has no children. For an empty side, pass an empty string: `{""}`.
+
+</Framework>
+
+## Options
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `{ width, height }` | required | The width and height of the base. |
+| `depth` | `number` or `string` | required | How tall the box stands. |
+| `position` | `Position` | | Where the cube is and how high it [floats](../guides/positioning.mdx). |
+| `border` | `Border` | | A [border](../guides/borders-and-edges.mdx) around each side. |
+| `shadow` | `Shadow` | | A [shadow](../guides/shadows.mdx) under the cube. |
+| `shadowAnimation` | `ShadowAnimation` | | A shadow that [moves](../guides/shadow-animations.mdx). |
+| `rotation` | `Rotation` | | Spins the cube [in a loop](../guides/rotation.mdx). |
+
+<Framework id="angular">
+
+`size` also takes a single number or string for both sides, so `[size]="4"` has a 4 by 4 base.
+
+</Framework>
+
+Cubes have no `edge` option.
+
+<Framework id="react">
+
+`IsometricCube` also takes `as` to [change its element](../guides/html-elements.mdx), plus every prop of that element.
+
+</Framework>
+
+### Side options
+
+<Framework id="react">
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `side` | `CubeSides` | required | Which side to draw. |
+| `children` | `ReactNode` | | What goes on the side. |
+| `as` | `ElementType` | `"div"` | The [element to render](../guides/html-elements.mdx). |
+
+Other props, such as `style` and `className`, go on the side's element.
+
+</Framework>
+
+<Framework id="angular">
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `isometricCubeSide` | `CubeSides` | required | Which side to draw. |
+
+</Framework>

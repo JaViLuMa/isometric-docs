@@ -1,0 +1,15 @@
+@media (prefers-reduced-motion: no-preference) {
+  .floating {
+    animation: float 1.5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes float {
+  from {
+    translate: 0 0 1rem;
+  }
+
+  to {
+    translate: 0 0 4rem;
+  }
+}

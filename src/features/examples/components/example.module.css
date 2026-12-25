@@ -1,0 +1,50 @@
+.example {
+  margin-block: 1.5rem 2rem;
+  overflow: hidden;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 0.5rem;
+}
+
+.preview {
+  background: var(--docs-iso-paper);
+  color: #1c1e21;
+  color-scheme: light;
+}
+
+.preview > button {
+  margin: 0 0 1rem 1rem;
+  padding: 0.375rem 0.875rem;
+  border: 1px solid #c4c4c4;
+  border-radius: 0.375rem;
+  background: #ffffff;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.preview > button + button {
+  margin-inline-start: 0.5rem;
+}
+
+.preview > button:hover {
+  background: #ececec;
+}
+
+.preview > button:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.code {
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.code > div {
+  border-radius: 0;
+}
+
+.code > div:first-child {
+  border-block-start: 1px solid var(--ifm-color-emphasis-300);
+}

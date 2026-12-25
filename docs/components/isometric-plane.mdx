@@ -1,0 +1,63 @@
+---
+title: IsometricPlane
+description: A flat surface that can be a floor, a wall, a tile or a disc.
+---
+
+import { planeSample } from "@site/src/features/examples/samples/plane";
+
+`IsometricPlane` draws a flat surface. It lies on the floor by default and can stand up as a wall.
+
+<Framework id="react">
+
+```tsx
+import { IsometricPlane } from "isometric-react/isometric-plane";
+```
+
+</Framework>
+
+<Framework id="angular">
+
+```ts
+import { IsometricPlane } from "isometric-angular/isometric-plane";
+```
+
+The selector is the `isometric-plane` attribute.
+
+</Framework>
+
+<Example sample={planeSample} />
+
+Content inside a plane is drawn on its surface. Other shapes can go inside too, and their position is measured from the plane's corner.
+
+## Options
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `{ width, height }` | required | The width and height of the plane. |
+| `color` | `string` | `"#000"` | Any CSS background, usually a color. |
+| `orientation` | `"floor"`, `"wall-left"` or `"wall-right"` | `"floor"` | Stands the plane up as a [wall](../guides/walls.mdx). |
+| `shape` | `"rect"`, `"circle"` or `"rounded"` | `"rect"` | The plane's [outline](../guides/plane-shapes.mdx). |
+| `position` | `Position` | | Where the plane is and how high it [floats](../guides/positioning.mdx). |
+| `border` | `Border` | | A [border](../guides/borders-and-edges.mdx) around the plane. |
+| `edge` | `Edge` | | A second layer underneath that makes the plane look [thick](../guides/borders-and-edges.mdx#edges). |
+| `shadow` | `Shadow` | | A [shadow](../guides/shadows.mdx) under the plane. |
+| `shadowAnimation` | `ShadowAnimation` | | A shadow that [moves](../guides/shadow-animations.mdx). |
+| `rotation` | `Rotation` | | Spins the plane [in a loop](../guides/rotation.mdx). |
+
+<Framework id="angular">
+
+`size` also takes a single number or string for both sides, so `[size]="8"` is an 8 by 8 plane.
+
+</Framework>
+
+<Framework id="react">
+
+`IsometricPlane` also takes `as` to [change its element](../guides/html-elements.mdx), plus every prop of that element. Your `style` is merged with the custom properties the component sets, and `className` is added to its classes.
+
+</Framework>
+
+<Framework id="angular">
+
+The plane is the element you put the attribute on, so native attributes, classes, styles and event bindings [work as usual](../guides/html-elements.mdx).
+
+</Framework>

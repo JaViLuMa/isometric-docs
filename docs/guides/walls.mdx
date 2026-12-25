@@ -1,0 +1,27 @@
+---
+title: Walls
+description: Stand planes up as walls and put things on them.
+---
+
+import { wallContentSample } from "@site/src/features/examples/samples/wall-content";
+import { wallsSample } from "@site/src/features/examples/samples/walls";
+
+A plane's `orientation` stands it up. `wall-left` runs down to the left of the screen and `wall-right` runs down to the right. Two walls in the same position make the back corner of a room:
+
+<Example sample={wallsSample} />
+
+The bottom of a wall is at the plane's `position`, and the wall rises from there by its `height`.
+
+Use lengths for a wall's `size`. The browser calculates with them to stand the wall up, and percentages don't work there.
+
+## Things on a wall
+
+Shapes inside a wall are placed on its surface. `top` is measured from the top of the wall and `left` from its left end, as you see it on screen. `elevation` moves them out from the wall:
+
+<Example sample={wallContentSample} />
+
+A wall's own `shadow` and `edge` go behind the wall instead of onto the floor. `rotation` turns a wall on its surface, like a wheel mounted on it.
+
+## Ceilings
+
+A ceiling is an ordinary plane raised to the top of the walls. Because a shape rises by [half of its elevation](./positioning.mdx#elevation), walls with a `height` of 6 need a ceiling with an `elevation` of 12.

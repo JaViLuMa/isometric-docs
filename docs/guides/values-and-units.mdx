@@ -1,0 +1,44 @@
+---
+title: Values and units
+description: How numbers and strings are turned into CSS lengths, angles and times.
+---
+
+Most options take a number or a string. A number gets a default unit:
+
+| Option | Unit |
+| --- | --- |
+| `size`, `depth` of a cube | `rem` |
+| `position`: `top`, `left`, `elevation` | `rem` |
+| `shadow`: `distance` | `rem` |
+| `shadowAnimation`: `from`, `to` | `rem` |
+| `border`: `size` | `px` |
+| `edge`: `depth` | `px` |
+| `rotation`: `from`, `to` | `deg` |
+| `delay`, `duration` | `s` |
+| `lineweight` | `%` of a cell |
+
+A string that only contains a number gets the same unit, so `"2"` and `2` do the same thing. Any other string is used as you wrote it:
+
+<Framework id="react">
+
+```tsx
+<IsometricCube depth={4} size={{ width: 4, height: 4 }} />
+<IsometricCube depth="4" size={{ width: "4", height: "4" }} />
+<IsometricCube depth="64px" size={{ width: "64px", height: "4em" }} />
+```
+
+</Framework>
+
+<Framework id="angular">
+
+```html
+<div isometric-cube [depth]="4" [size]="4"></div>
+<div isometric-cube depth="4" size="4"></div>
+<div isometric-cube depth="64px" [size]="{ width: '64px', height: '4em' }"></div>
+```
+
+</Framework>
+
+A few options have no unit. `spacingX` and `spacingY` multiply a shadow's distance, and a grid's `sizeMultiplier` counts cells.
+
+`rem` follows the font size of the root element. Scenes grow and shrink with it, and so does the text in them.

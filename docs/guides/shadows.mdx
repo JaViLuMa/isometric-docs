@@ -1,0 +1,30 @@
+---
+title: Shadows
+description: Add a soft shadow under a plane, cube or grid.
+---
+
+import { shadowsSample } from "@site/src/features/examples/samples/shadows";
+
+`shadow` draws a soft shadow below a shape:
+
+<Example sample={shadowsSample} />
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `distance` | `number` or `string` | How far below the shape the shadow falls. |
+| `spacingX` | `number` | Shifts the shadow along the `left` direction. |
+| `spacingY` | `number` | Shifts the shadow along the `top` direction. |
+
+All three are required.
+
+`spacingX` and `spacingY` are multiples of the distance. With a `distance` of 2, a `spacingX` of 0.5 moves the shadow by 1rem.
+
+## Put the shadow on the floor
+
+A shape rises by [half of its elevation](./positioning.mdx#elevation), so a shadow lands on the floor when its `distance` is half the shape's `elevation`. The tile above has an `elevation` of 6 and a `distance` of 3.
+
+## Distance and softness
+
+A longer `distance` makes the shadow lighter and more blurred. The lightness depends on the number alone and ignores the unit, so `"32px"` gives a much fainter shadow than `2`, even though both are the same length. Use `rem` to avoid that.
+
+To make a shadow move, see [Shadow animations](./shadow-animations.mdx).

@@ -1,0 +1,23 @@
+---
+title: Rotation
+description: Spin a shape around its center.
+---
+
+import { rotationSample } from "@site/src/features/examples/samples/rotation";
+
+`rotation` turns a plane, cube or grid around its center in an endless loop:
+
+<Example sample={rotationSample} />
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `from` | `number` or `string` | required | The angle at the start. |
+| `to` | `number` or `string` | required | The angle at the end. |
+| `duration` | `number` | `1` | Length of one loop in seconds. |
+| `delay` | `number` | `0` | Wait before the first loop, in seconds. The shape stays at `from` until then. |
+
+The speed is constant, and each loop starts again at `from`. If the two angles aren't a full turn apart, the shape jumps at the end of each loop. Swap them to turn the other way.
+
+A cube shows its back as it turns, so give it all four upright sides.
+
+Shadows and edges belong to the shape and turn with it. The shape stops turning for people who [prefer reduced motion](./reduced-motion.mdx).

@@ -1,0 +1,88 @@
+---
+title: CSS variables
+description: Every CSS custom property the stylesheet reads.
+---
+
+The default is what the stylesheet uses when nothing sets the property. [Theming](../guides/theming.mdx) explains which ones you can set yourself.
+
+## Plane
+
+| Property | Default | Set by |
+| --- | --- | --- |
+| `--isometric-plane-width` | `0rem` | `size` |
+| `--isometric-plane-height` | `0rem` | `size` |
+| `--isometric-plane-color` | `#000000` | `color` |
+| `--isometric-plane-radius` | `1rem` | you, for `rounded` planes |
+
+## Cube
+
+| Property | Default | Set by |
+| --- | --- | --- |
+| `--isometric-cube-width` | `0rem` | `size` |
+| `--isometric-cube-height` | `0rem` | `size` |
+| `--isometric-cube-depth` | `0rem` | `depth` |
+| `--isometric-border-size-cube` | `0px` | `border` |
+| `--isometric-border-style-cube` | `solid` | `border` |
+| `--isometric-border-color-cube` | `#fff` | `border` |
+
+## Grid
+
+| Property | Default | Set by |
+| --- | --- | --- |
+| `--isometric-grid-size` | `1rem` | `size` |
+| `--isometric-grid-width` | `1` | `sizeMultiplier` |
+| `--isometric-grid-height` | `1` | `sizeMultiplier` |
+| `--isometric-grid-color` | `#000` | `color` |
+| `--isometric-grid-lineweight` | `1px` | `lineweight` |
+
+## Position
+
+| Property | Default | Set by |
+| --- | --- | --- |
+| `--isometric-position-top` | `0rem` | `position.top` |
+| `--isometric-position-left` | `0rem` | `position.left` |
+| `--isometric-position-elevation` | `0rem` | `position.elevation` |
+
+## Border and edge
+
+These are for planes. Cubes have their own border properties.
+
+| Property | Default | Set by |
+| --- | --- | --- |
+| `--isometric-border-size` | `0px` | `border.size` |
+| `--isometric-border-style` | `solid` | `border.style` |
+| `--isometric-border-color` | `#000000` | `border.color` |
+| `--isometric-edge-depth` | `0px` | `edge.depth` |
+| `--isometric-edge-color` | `#fff` | `edge.color` |
+
+## Shadow
+
+| Property | Default | Set by |
+| --- | --- | --- |
+| `--isometric-shadow-distance` | `0` | `shadow.distance`, without its unit |
+| `--isometric-shadow-distance-with-unit` | `1rem` | `shadow.distance` |
+| `--isometric-shadow-spacing-x` | `0` | `shadow.spacingX` |
+| `--isometric-shadow-spacing-y` | `0` | `shadow.spacingY` |
+
+## Shadow animation
+
+`shadowAnimation` also sets the four shadow properties above.
+
+| Property | Default | Set by |
+| --- | --- | --- |
+| `--isometric-shadow-animation-from` | `0` | `shadowAnimation.from`, without its unit |
+| `--isometric-shadow-animation-from-with-unit` | `0rem` | `shadowAnimation.from` |
+| `--isometric-shadow-animation-to` | `0` | `shadowAnimation.to`, without its unit |
+| `--isometric-shadow-animation-to-with-unit` | `0rem` | `shadowAnimation.to` |
+| `--isometric-shadow-animation-duration` | `1s` | `shadowAnimation.duration` |
+| `--isometric-shadow-animation-delay` | `0s` | `shadowAnimation.delay` |
+| `--isometric-shadow-animation-options` | none | `shadowAnimation.options` |
+
+## Rotation
+
+| Property | Default | Set by |
+| --- | --- | --- |
+| `--isometric-rotation-from` | `0deg` | `rotation.from` |
+| `--isometric-rotation-to` | `360deg` | `rotation.to` |
+| `--isometric-rotation-duration` | `1s` | `rotation.duration` |
+| `--isometric-rotation-delay` | `0s` | `rotation.delay` |

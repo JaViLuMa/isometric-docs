@@ -1,0 +1,32 @@
+---
+title: Positioning
+description: Place shapes along the floor and lift them off it.
+---
+
+import { positioningSample } from "@site/src/features/examples/samples/positioning";
+
+`position` moves a plane, cube or grid. Its three fields are directions in the scene, not on the screen:
+
+| Field | Moves the shape on screen |
+| --- | --- |
+| `top` | down and to the left |
+| `left` | down and to the right |
+| `elevation` | straight up |
+
+All three are `0` by default, and negative values go the other way.
+
+<Example sample={positioningSample} />
+
+## Where positions start
+
+Positions are measured to a shape's back corner, the one furthest up the screen.
+
+For shapes directly inside [Isometric](../components/isometric.mdx), they start at the center of the container. To center a shape there, set `top` to minus half its height and `left` to minus half its width.
+
+Shapes inside a plane are measured from that plane's back corner and move along with it. The three tiles above are inside the gray floor.
+
+## Elevation
+
+A shape rises by half of its `elevation`. The top tile above has an `elevation` of 6 and floats 3rem over the floor.
+
+To put something on top of a cube with a `depth` of 4, give it an `elevation` of 8.

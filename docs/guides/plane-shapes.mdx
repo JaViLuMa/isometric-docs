@@ -1,0 +1,31 @@
+---
+title: Plane shapes
+description: Draw circles, ellipses and rounded rectangles.
+---
+
+import { planeRadiusSample } from "@site/src/features/examples/samples/plane-radius";
+import { planeShapesSample } from "@site/src/features/examples/samples/plane-shapes";
+
+A plane is a rectangle unless you set `shape` to `circle` or `rounded`. Its border, edge and shadow follow the outline.
+
+<Example sample={planeShapesSample} />
+
+`circle` fills the plane's `size`. If the width and height differ, you get an ellipse.
+
+You can combine `shape` with `orientation`, for a round window on a wall for example.
+
+The shape doesn't cut off what's inside the plane, so content can stick out past the corners.
+
+## Change the corner radius
+
+`rounded` gives every corner a radius of `1rem`. Set the `--isometric-plane-radius` custom property to change it:
+
+<Example sample={planeRadiusSample} />
+
+The property is inherited, so setting it on a parent changes every rounded plane inside.
+
+<Framework id="react">
+
+TypeScript needs the `CSSProperties` cast because React's type for `style` doesn't include custom properties.
+
+</Framework>

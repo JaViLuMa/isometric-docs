@@ -1,0 +1,9 @@
+.blueprint .isometric-cube {
+  --isometric-border-size-cube: 2px;
+  --isometric-border-style-cube: dashed;
+  --isometric-border-color-cube: #6a9be8;
+}
+
+.blueprint .tile:hover {
+  background: #f4b860;
+}

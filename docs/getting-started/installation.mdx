@@ -1,0 +1,81 @@
+---
+title: Installation
+description: Install the package for your framework and load its styles.
+---
+
+## Install the package
+
+<Framework id="react">
+
+```bash npm2yarn
+npm install isometric-react
+```
+
+You need React 19.2.1 or a later 19 release. `react` and `react-dom` are peer dependencies.
+
+</Framework>
+
+<Framework id="angular">
+
+```bash npm2yarn
+npm install isometric-angular
+```
+
+You need Angular 21.2 or a later 21 release. `@angular/core` and `@angular/common` are peer dependencies.
+
+</Framework>
+
+## Load the styles
+
+<Framework id="react">
+
+Import the stylesheet once, for example in the file that renders your app:
+
+```tsx title="src/main.tsx"
+import "isometric-react/isometric.css";
+```
+
+It covers every component.
+
+</Framework>
+
+<Framework id="angular">
+
+There is no stylesheet to import, because each component brings its own styles.
+
+The styles for positions, borders, edges, shadows and rotation come with the root component. They only load when there is an `isometric-root` element on the page, which is one more reason to keep every shape inside one.
+
+</Framework>
+
+## Import paths
+
+Each component has its own import path, so your bundle only includes the ones you use.
+
+<Framework id="react">
+
+| Import from | What it exports |
+| --- | --- |
+| `isometric-react/isometric` | `Isometric` |
+| `isometric-react/isometric-plane` | `IsometricPlane` |
+| `isometric-react/isometric-cube` | `IsometricCube`, which includes `IsometricCube.Side` |
+| `isometric-react/isometric-grid` | `IsometricGrid` |
+| `isometric-react/isometric.css` | The stylesheet |
+
+Nothing is exported from `isometric-react` itself.
+
+</Framework>
+
+<Framework id="angular">
+
+| Import from | What it exports |
+| --- | --- |
+| `isometric-angular` | `Isometric` and the shared [types](../api/types.mdx) |
+| `isometric-angular/isometric-plane` | `IsometricPlane`, `PlaneOrientation`, `PlaneShape` |
+| `isometric-angular/isometric-cube` | `IsometricCube`, `IsometricCubeSide`, `CubeSides` |
+| `isometric-angular/isometric-grid` | `IsometricGrid` |
+
+Everything is standalone. Add what a template uses to the `imports` of its component.
+
+</Framework>
+
+Next, build a scene in the [quick start](./quick-start.mdx).

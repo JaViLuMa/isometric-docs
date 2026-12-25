@@ -1,0 +1,25 @@
+---
+title: Reduced motion
+description: What happens to animations when someone asks for less motion.
+---
+
+People can ask for less motion in their system settings, and browsers pass that on as `prefers-reduced-motion`. The components follow it without any setup:
+
+| Option | With reduced motion |
+| --- | --- |
+| [`rotation`](./rotation.mdx) | The shape doesn't turn. It stays at its `from` angle. |
+| [`shadowAnimation`](./shadow-animations.mdx) | The shadow doesn't move. It stays at its `to` distance, or at `from` if `options` plays it in reverse. |
+
+For `rotation`, choose a `from` angle that looks right when the shape stands still.
+
+The library only controls its own animations. If you animate a shape with your own CSS, wrap that in the same media query:
+
+```css
+@media (prefers-reduced-motion: no-preference) {
+  .floating {
+    animation: float 1.5s ease-in-out infinite alternate;
+  }
+}
+```
+
+To see the result, turn on reduced motion in your system settings, or emulate it in the rendering tools of your browser's developer tools.

@@ -1,0 +1,64 @@
+.room {
+  position: relative;
+  block-size: 20rem;
+  transition: filter 0.4s;
+}
+
+.dark {
+  filter: brightness(0.5) saturate(0.85);
+}
+
+.scene {
+  scale: 0.95;
+}
+
+.switch {
+  --isometric-plane-radius: 0.5rem;
+  padding: 0;
+  border: 0;
+  color: #1c1e21;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.switch:hover {
+  background: #fff6d6;
+}
+
+.switch:focus-visible {
+  outline: 3px solid #1c1e21;
+  outline-offset: 3px;
+}
+
+@media (min-width: 997px) {
+  .room {
+    block-size: 38rem;
+  }
+
+  .scene {
+    scale: 1.6;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .furniture {
+    animation: settle 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+  }
+
+  .furniture:nth-of-type(odd) {
+    animation-delay: 0.12s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room {
+    transition: none;
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: translateZ(3rem);
+  }
+}

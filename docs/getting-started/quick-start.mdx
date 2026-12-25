@@ -1,0 +1,31 @@
+---
+title: Quick start
+description: Build a first scene with a floor and a cube.
+---
+
+import { liftSample } from "@site/src/features/examples/samples/lift";
+import { quickStartSample } from "@site/src/features/examples/samples/quick-start";
+
+This scene is a floor with a cube standing on it.
+
+<Example sample={quickStartSample} />
+
+The container needs a height and `position: relative`. The scene is centered in it with absolute positioning, so without them there is nothing to center in and you won't see anything.
+
+Shapes start at the center of the container and grow towards the viewer. Moving the 10 by 10 floor by -5 in both directions puts its middle in the center.
+
+The cube sits inside the floor, so its position is measured from the floor's back corner. If you move the floor, the cube goes with it.
+
+Numbers are in `rem` here. [Values and units](../guides/values-and-units.mdx) lists the unit for every option.
+
+## Change a value
+
+A shape updates when its options change:
+
+<Example sample={liftSample} />
+
+`elevation` is one of the three fields of `position`. See [Positioning](../guides/positioning.mdx) for the others.
+
+## Where to go next
+
+The component pages list every option: [Isometric](../components/isometric.mdx), [IsometricPlane](../components/isometric-plane.mdx), [IsometricCube](../components/isometric-cube.mdx) and [IsometricGrid](../components/isometric-grid.mdx). To build a room, continue with [Walls](../guides/walls.mdx).

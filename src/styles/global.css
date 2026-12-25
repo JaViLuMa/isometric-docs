@@ -1,0 +1,75 @@
+@import "@fontsource-variable/rubik";
+@import "isometric-react/isometric.css";
+
+:root {
+  --ifm-font-family-base:
+    "Rubik Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ifm-heading-font-weight: 600;
+  --ifm-font-weight-semibold: 500;
+  --ifm-color-primary: #000000;
+  --ifm-color-primary-dark: #000000;
+  --ifm-color-primary-darker: #000000;
+  --ifm-color-primary-darkest: #000000;
+  --ifm-color-primary-light: #000000;
+  --ifm-color-primary-lighter: #000000;
+  --ifm-color-primary-lightest: #000000;
+  --ifm-code-font-size: 90%;
+  --ifm-navbar-shadow: 0 1px 0 var(--ifm-color-emphasis-300);
+  --ifm-footer-background-color: transparent;
+  --ifm-background-color: #ffffff;
+  --docs-page-gutter: max(
+    var(--ifm-spacing-horizontal),
+    (100% - var(--ifm-container-width-xl)) /
+    2
+  );
+  --docs-iso-paper:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cpath d='m0 12 24-12 24 12-24 12z' fill='none' stroke='%23000' stroke-opacity='.07'/%3E%3C/svg%3E")
+    center / 48px 24px #fbfbfa;
+}
+
+[data-theme="dark"] {
+  --ifm-color-primary: #ffffff;
+  --ifm-color-primary-dark: #e6e6e6;
+  --ifm-color-primary-darker: #d9d9d9;
+  --ifm-color-primary-darkest: #b3b3b3;
+  --ifm-color-primary-light: #ffffff;
+  --ifm-color-primary-lighter: #ffffff;
+  --ifm-color-primary-lightest: #ffffff;
+  --ifm-background-color: #1d1e20;
+  --ifm-background-surface-color: #26272a;
+  --docs-iso-paper:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cpath d='m0 12 24-12 24 12-24 12z' fill='none' stroke='%23fff' stroke-opacity='.05'/%3E%3C/svg%3E")
+    center / 48px 24px #303236;
+}
+
+.markdown a:not(.button, .hash-link),
+.theme-doc-footer a {
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.2em;
+}
+
+.markdown table {
+  font-size: 0.9375rem;
+}
+
+.markdown td code {
+  white-space: nowrap;
+}
+
+.markdown td:last-child {
+  min-inline-size: 12rem;
+}
+
+.menu {
+  font-weight: 400;
+}
+
+.menu__link--active,
+.menu__list-item-collapsible {
+  font-weight: 500;
+}
+
+.footer {
+  border-block-start: 1px solid var(--ifm-color-emphasis-300);
+}

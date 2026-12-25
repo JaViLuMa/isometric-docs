@@ -1,0 +1,72 @@
+---
+title: Isometric
+description: The container that applies the isometric projection.
+---
+
+import { planeSample } from "@site/src/features/examples/samples/plane";
+
+`Isometric` is the root of a scene. It applies the isometric projection, and every plane, cube and grid goes inside it.
+
+<Framework id="react">
+
+```tsx
+import { Isometric } from "isometric-react/isometric";
+```
+
+</Framework>
+
+<Framework id="angular">
+
+```ts
+import { Isometric } from "isometric-angular";
+```
+
+The selector is the `isometric-root` attribute.
+
+</Framework>
+
+<Example sample={planeSample} />
+
+## Size the container
+
+The component is made of two elements. The outer one is the container, and the inner one holds the projection and your shapes:
+
+```html
+<div class="isometric-container">
+  <div class="isometric">
+    <!-- your shapes -->
+  </div>
+</div>
+```
+
+The inner element has no size and is placed at the center of its nearest positioned ancestor. Give the container `position: relative` and a height so that ancestor is the container itself.
+
+The container also hides anything that reaches past it. If the top of a scene is cut off, make the container taller or move the shapes down.
+
+## Options
+
+<Framework id="react">
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `as` | `ElementType` | `"div"` | The [element to render](../guides/html-elements.mdx) as the container. |
+| `className` | `string` | | Added to the inner element, next to `isometric`. |
+| `children` | `ReactNode` | | The shapes. |
+
+Everything else you pass, such as `style`, `id` or `aria-label`, goes on the container, and so does `ref`.
+
+`className` can't be used to size the container, because it ends up on the inner element. Use `style`, or put the scene in a positioned element of your own and give that a height.
+
+</Framework>
+
+<Framework id="angular">
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `isometricClass` | `ClassValue` | | Added to the inner element, next to `isometric`. |
+
+`ClassValue` is a string, an array of strings, or an object with class names as keys and booleans as values.
+
+The element with `isometric-root` is the container, so you can size it with an ordinary `class` or `style`.
+
+</Framework>

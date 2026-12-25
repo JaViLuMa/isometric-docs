@@ -1,0 +1,47 @@
+---
+title: Introduction
+description: What the isometric packages are and what they contain.
+---
+
+import { wallsSample } from "@site/src/features/examples/samples/walls";
+
+Isometric is a small set of components for building isometric scenes in HTML. The shapes are ordinary elements moved into place with CSS 3D transforms, so they can hold text, buttons or any other content.
+
+There are two packages, `isometric-react` and `isometric-angular`. They share one stylesheet and take the same options, so a scene looks the same in both.
+
+Choose your framework in the bar at the top of the page. The code on every page changes to match, and the choice is remembered.
+
+## What you get
+
+| Component | What it draws |
+| --- | --- |
+| [Isometric](../components/isometric.mdx) | The container that applies the projection. Every shape goes inside one. |
+| [IsometricPlane](../components/isometric-plane.mdx) | A flat surface that lies on the floor or stands up as a wall. It can be a rectangle, a circle or a rounded rectangle. |
+| [IsometricCube](../components/isometric-cube.mdx) | A box with up to six sides that you fill yourself. |
+| [IsometricGrid](../components/isometric-grid.mdx) | A grid of square cells. |
+
+All three shapes can be [positioned](../guides/positioning.mdx), cast a [shadow](../guides/shadows.mdx) and [rotate](../guides/rotation.mdx). Planes and cubes can have a [border](../guides/borders-and-edges.mdx), and planes can have an [edge](../guides/borders-and-edges.mdx#edges) that makes them look thick.
+
+A floor and two walls are three planes:
+
+<Example sample={wallsSample} />
+
+## Options
+
+<Framework id="react">
+
+These pages call a component's props its options. TypeScript checks them, along with the native props of the element a component renders.
+
+</Framework>
+
+<Framework id="angular">
+
+These pages call a component's inputs its options. They are signal inputs on standalone components, and the compiler checks them in your templates when `strictTemplates` is on.
+
+</Framework>
+
+The components turn options into CSS custom properties on the element. You can also set those yourself, which is covered in [Theming](../guides/theming.mdx).
+
+## Origins
+
+The packages are TypeScript rewrites of Morgan Caron's [IsometricSass](https://github.com/MorganCaron/IsometricSass), with CSS custom properties in place of the Sass mixins.

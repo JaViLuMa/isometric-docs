@@ -1,0 +1,171 @@
+---
+title: Types
+description: The TypeScript types behind the options.
+---
+
+Import a type when you keep an option's value outside the markup.
+
+<Framework id="react">
+
+The types live in `isometric-core`, which `isometric-react` is built on. Install it as well, because some package managers only let you import packages you list yourself:
+
+```bash npm2yarn
+npm install isometric-core
+```
+
+```tsx
+import type { Position, Shadow } from "isometric-core";
+
+const position: Position = { top: 1, left: 1, elevation: 4 };
+const shadow: Shadow = { distance: 2, spacingX: 0, spacingY: 0 };
+```
+
+For all the props of a component, use React's `ComponentProps`:
+
+```tsx
+import type { IsometricPlane } from "isometric-react/isometric-plane";
+import type { ComponentProps } from "react";
+
+type PlaneProps = ComponentProps<typeof IsometricPlane>;
+```
+
+</Framework>
+
+<Framework id="angular">
+
+Most types come from `isometric-angular`. The ones that belong to a single component come from that component's import path:
+
+```ts
+import type { ClassValue, Position, Shadow } from "isometric-angular";
+import type { CubeSides } from "isometric-angular/isometric-cube";
+import type {
+  PlaneOrientation,
+  PlaneShape,
+} from "isometric-angular/isometric-plane";
+
+const position: Position = { top: 1, left: 1, elevation: 4 };
+const shadow: Shadow = { distance: 2, spacingX: 0, spacingY: 0 };
+```
+
+</Framework>
+
+## Sizes
+
+```ts
+interface SizeAsObject {
+  width: string | number;
+  height: string | number;
+}
+
+type SizeProps = SizeAsObject | string | number;
+
+interface SizeMultiplier {
+  width?: number;
+  height?: number;
+}
+```
+
+<Framework id="react">
+
+Planes and cubes take `SizeAsObject`. `SizeMultiplier` is for grids.
+
+</Framework>
+
+<Framework id="angular">
+
+Planes and cubes take `SizeProps`. `SizeMultiplier` is for grids.
+
+</Framework>
+
+## Position
+
+```ts
+interface Position {
+  top?: string | number;
+  left?: string | number;
+  elevation?: string | number;
+}
+```
+
+## Plane options
+
+```ts
+type PlaneOrientation = "floor" | "wall-left" | "wall-right";
+
+type PlaneShape = "rect" | "circle" | "rounded";
+```
+
+## Cube sides
+
+```ts
+type CubeSides =
+  | "top"
+  | "front-left"
+  | "front-right"
+  | "bottom"
+  | "back-left"
+  | "back-right";
+```
+
+## Border and edge
+
+The `Property` types come from [csstype](https://github.com/frenic/csstype) and list the values CSS accepts.
+
+```ts
+interface Border {
+  size?: Property.BorderWidth<number | (string & {})>;
+  style?: Property.BorderStyle;
+  color?: Property.BorderColor;
+}
+
+interface Edge {
+  depth?: string | number;
+  color?: string;
+}
+```
+
+## Shadows
+
+```ts
+interface Shadow {
+  distance: string | number;
+  spacingX: number;
+  spacingY: number;
+}
+
+interface ShadowAnimation {
+  from: string | number;
+  to: string | number;
+  spacingX: number;
+  spacingY: number;
+  delay?: number;
+  duration?: number;
+  options?: string;
+}
+```
+
+## Rotation
+
+```ts
+interface Rotation {
+  from: string | number;
+  to: string | number;
+  delay?: number;
+  duration?: number;
+}
+```
+
+<Framework id="angular">
+
+The `isometricClass` input of the root component has a type of its own:
+
+```ts
+type ClassValue =
+  | string
+  | string[]
+  | Record<string, boolean>
+  | null
+  | undefined;
+```
+
+</Framework>

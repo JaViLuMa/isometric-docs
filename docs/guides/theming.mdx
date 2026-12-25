@@ -1,0 +1,40 @@
+---
+title: Theming
+description: Style shapes from your own CSS.
+---
+
+import { themingSample } from "@site/src/features/examples/samples/theming";
+
+The components write their options to CSS custom properties on each element, and the library's CSS reads them. The class names are plain and global, so your own stylesheets can use both.
+
+<Example sample={themingSample} />
+
+## Override a style
+
+To change how a shape looks in one state, set the CSS property itself. The tile above changes its `background` on hover.
+
+Changing the custom property from a stylesheet wouldn't work there. The component writes `--isometric-plane-color` in the element's `style`, and that wins over a stylesheet.
+
+<Framework id="react">
+
+A `style` you pass is merged with the custom properties from the options. If both set the same one, `style` wins.
+
+</Framework>
+
+## Set custom properties
+
+You can set any custom property the component didn't write. The cube above has no `border` option, so the stylesheet sets its border.
+
+Some are always written because the option is required or has a default:
+
+| Component | Always written |
+| --- | --- |
+| `IsometricPlane` | width, height, color |
+| `IsometricCube` | width, height, depth |
+| `IsometricGrid` | cell size, columns, rows, color, line thickness |
+
+Set `--isometric-border-size-cube` on the cube itself, as the example does with `.blueprint .isometric-cube`. Every cube resets it to `0px`, so a value on a parent has no effect.
+
+The border's style and color are inherited, and so is `--isometric-plane-radius`. Those can be set once on a parent.
+
+[CSS variables](../api/css-variables.mdx) lists all of them.

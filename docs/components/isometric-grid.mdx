@@ -1,0 +1,59 @@
+---
+title: IsometricGrid
+description: A grid of square cells for laying out a scene.
+---
+
+import { gridSample } from "@site/src/features/examples/samples/grid";
+
+`IsometricGrid` draws a grid of square cells. It's useful as a floor or for lining shapes up while you build a scene.
+
+<Framework id="react">
+
+```tsx
+import { IsometricGrid } from "isometric-react/isometric-grid";
+```
+
+</Framework>
+
+<Framework id="angular">
+
+```ts
+import { IsometricGrid } from "isometric-angular/isometric-grid";
+```
+
+The selector is the `isometric-grid` attribute.
+
+</Framework>
+
+<Example sample={gridSample} />
+
+## Cells
+
+`size` is the length of one cell, and `sizeMultiplier` is the number of cells in each direction. Five cells of 2 make a grid 10 wide.
+
+The grid draws one cell unless you set `sizeMultiplier`.
+
+## Line thickness
+
+`lineweight` is `1px` by default. A plain number is a percentage of the cell, so `lineweight` 2 on a cell of `5rem` draws lines `0.1rem` thick. Each cell draws lines on all four of its sides, so the lines between two cells are twice as thick as the ones around the outside.
+
+## Options
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `number` or `string` | required | The length of one cell. |
+| `sizeMultiplier` | `{ width?, height? }` | `{ width: 1, height: 1 }` | The number of cells in each direction. |
+| `color` | `string` | `"#000"` | The color of the lines. |
+| `lineweight` | `number` or `string` | `"1px"` | The thickness of the lines. |
+| `position` | `Position` | | Where the grid is and how high it [floats](../guides/positioning.mdx). |
+| `shadow` | `Shadow` | | A [shadow](../guides/shadows.mdx) under the grid. |
+| `shadowAnimation` | `ShadowAnimation` | | A shadow that [moves](../guides/shadow-animations.mdx). |
+| `rotation` | `Rotation` | | Spins the grid [in a loop](../guides/rotation.mdx). |
+
+Grids have no `border` or `edge` option.
+
+<Framework id="react">
+
+`IsometricGrid` also takes `as` to [change its element](../guides/html-elements.mdx), plus every prop of that element.
+
+</Framework>

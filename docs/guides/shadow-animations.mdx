@@ -1,0 +1,35 @@
+---
+title: Shadow animations
+description: Animate a shadow's distance to make a shape look like it floats.
+---
+
+import { floatingSample } from "@site/src/features/examples/samples/floating";
+import { shadowAnimationSample } from "@site/src/features/examples/samples/shadow-animation";
+
+`shadowAnimation` draws a [shadow](./shadows.mdx) and animates its distance:
+
+<Example sample={shadowAnimationSample} />
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `from` | `number` or `string` | required | The distance at the start. |
+| `to` | `number` or `string` | required | The distance at the end. |
+| `spacingX` | `number` | required | Shifts the shadow along the `left` direction. |
+| `spacingY` | `number` | required | Shifts the shadow along the `top` direction. |
+| `duration` | `number` | `1` | Length of the animation in seconds. |
+| `delay` | `number` | `0` | Wait before it starts, in seconds. |
+| `options` | `string` | `"normal"` | Extra values for the CSS `animation` shorthand. |
+
+The animation plays once and stays at `to`. Use `options` to change that: `"infinite"` repeats it, and `"infinite alternate"` plays it back and forth.
+
+You don't need `shadow` as well. If you set both, `shadowAnimation` is used.
+
+## Move the shape too
+
+`shadowAnimation` only moves the shadow. To lift the shape along with it, animate the shape's `translate` in your own CSS with the same duration:
+
+<Example sample={floatingSample} />
+
+The shape moves between 1rem and 4rem above the floor while the shadow's distance goes from 1 to 4, so the shadow stays on the floor.
+
+The media query turns the movement off for people who [prefer reduced motion](./reduced-motion.mdx). They see the shape at its `elevation`, 4rem above the floor, with its shadow on the floor.
