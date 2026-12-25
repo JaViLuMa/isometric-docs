@@ -1,0 +1,110 @@
+---
+title: IsometricPyramid
+description: A pyramid with up to five sides that you fill yourself.
+---
+
+import { pyramidSample } from "@site/src/features/examples/samples/pyramid";
+
+`IsometricPyramid` draws a pyramid that rests on the floor. You add the sides you want to see and decide what goes on them.
+
+<Framework id="react">
+
+```tsx
+import { IsometricPyramid } from "isometric-react/isometric-pyramid";
+```
+
+The sides are `IsometricPyramid.Side`, which comes with the same import.
+
+</Framework>
+
+<Framework id="angular">
+
+```ts
+import {
+  IsometricPyramid,
+  IsometricPyramidSide,
+} from "isometric-angular/isometric-pyramid";
+```
+
+The selector is the `isometric-pyramid` attribute. `IsometricPyramidSide` is a directive that turns an element inside the pyramid into a side.
+
+</Framework>
+
+<Example sample={pyramidSample} />
+
+The pyramid is the roof of a house. The [cube](./isometric-cube.mdx) under it has a `depth` of 3, so an `elevation` of 6 puts the pyramid on top.
+
+## Sides
+
+There are five sides: `front-left`, `front-right`, `bottom`, `back-left` and `back-right`. The two front sides are usually all you need. When the `depth` is less than about 0.4 times the size, you can see the back sides too, so add them.
+
+Sides have no background of their own, so give each one a background.
+
+<Framework id="react">
+
+Unlike the sides of a cube, an empty side doesn't need any children.
+
+</Framework>
+
+## Put things on a side
+
+The four slopes are triangles, and anything outside the triangle is cut off. Content starts in the top left corner, which is outside it. The labels above are moved to the bottom with CSS:
+
+```css
+.slope {
+  display: grid;
+  place-items: end center;
+}
+```
+
+Shapes on a slope are drawn flat on it, so their `elevation` does nothing.
+
+## Options
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `{ width, height }` | required | The width and height of the base. Percentages don't work here. |
+| `depth` | `number` or `string` | required | How high the tip is. Percentages don't work here. |
+| `position` | `Position` | | Where the pyramid is and how high it [floats](../guides/positioning.mdx). |
+| `border` | `Border` | | A [border](../guides/borders-and-edges.mdx) around each side. |
+| `shadow` | `Shadow` | | A [shadow](../guides/shadows.mdx) under the pyramid. |
+| `shadowAnimation` | `ShadowAnimation` | | A shadow that [moves](../guides/shadow-animations.mdx). |
+| `rotation` | `Rotation` | | Spins the pyramid [in a loop](../guides/rotation.mdx). |
+
+<Framework id="angular">
+
+`size` also takes a single number or string for both sides, so `[size]="4"` has a 4 by 4 base.
+
+</Framework>
+
+Pyramids have no `edge` option.
+
+<Framework id="react">
+
+`IsometricPyramid` also takes `as` to [change its element](../guides/html-elements.mdx), plus every prop of that element.
+
+</Framework>
+
+### Side options
+
+<Framework id="react">
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `side` | `PyramidSides` | required | Which side to draw. |
+| `border` | `Border` | | A [border](../guides/borders-and-edges.mdx#a-border-for-one-side) for this side only. |
+| `children` | `ReactNode` | | What goes on the side. |
+| `as` | `ElementType` | `"div"` | The [element to render](../guides/html-elements.mdx). |
+
+Other props, such as `style` and `className`, go on the side's element.
+
+</Framework>
+
+<Framework id="angular">
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `isometricPyramidSide` | `PyramidSides` | required | Which side to draw. |
+| `border` | `Border` | | A [border](../guides/borders-and-edges.mdx#a-border-for-one-side) for this side only. |
+
+</Framework>

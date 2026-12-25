@@ -5,6 +5,9 @@ import { IsometricBall } from "isometric-react/isometric-ball";
 import { IsometricCylinder } from "isometric-react/isometric-cylinder";
 import { IsometricGrid } from "isometric-react/isometric-grid";
 import { IsometricPlane } from "isometric-react/isometric-plane";
+import { IsometricPrism } from "isometric-react/isometric-prism";
+import { IsometricPyramid } from "isometric-react/isometric-pyramid";
+import { IsometricRamp } from "isometric-react/isometric-ramp";
 import { Block } from "./block";
 import styles from "./component-overview.module.css";
 
@@ -74,6 +77,69 @@ const components = [
         position={{ top: -0.5, left: -0.5 }}
         size={3.5}
       />
+    ),
+  },
+  {
+    name: "IsometricPyramid",
+    path: "/docs/components/isometric-pyramid",
+    description:
+      "A pyramid with up to five sides. Put it on a cube and you have a house.",
+    scene: (
+      <IsometricPyramid
+        depth={4}
+        position={{ top: -0.75, left: -0.75 }}
+        size={{ width: 4.5, height: 4.5 }}
+      >
+        <IsometricPyramid.Side
+          side="front-left"
+          style={{ background: "#f4b860" }}
+        />
+        <IsometricPyramid.Side
+          side="front-right"
+          style={{ background: "#c9893a" }}
+        />
+      </IsometricPyramid>
+    ),
+  },
+  {
+    name: "IsometricRamp",
+    path: "/docs/components/isometric-ramp",
+    description:
+      "A ramp that faces the way you choose. Things on its slope tilt with it.",
+    scene: (
+      <IsometricRamp
+        depth={3}
+        position={{ top: -1, left: -1 }}
+        size={{ width: 4, height: 4.5 }}
+      >
+        <IsometricRamp.Side
+          side="front-left"
+          style={{ background: "#9ec5fe" }}
+        />
+        <IsometricRamp.Side
+          side="front-right"
+          style={{ background: "#3f6fc0" }}
+        />
+      </IsometricRamp>
+    ),
+  },
+  {
+    name: "IsometricPrism",
+    path: "/docs/components/isometric-prism",
+    description:
+      "A column with as many walls as you want. Narrow its top, or close it to a point.",
+    scene: (
+      <IsometricPrism
+        depth={3.5}
+        position={{ top: -0.75, left: -0.75 }}
+        sides={6}
+        size={4.5}
+      >
+        <IsometricPrism.Side side={1} style={{ background: "#e0a075" }} />
+        <IsometricPrism.Side side={2} style={{ background: "#d08f64" }} />
+        <IsometricPrism.Side side={3} style={{ background: "#bd7d53" }} />
+        <IsometricPrism.Side side="top" style={{ background: "#ffc9a3" }} />
+      </IsometricPrism>
     ),
   },
 ];

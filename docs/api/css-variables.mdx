@@ -50,6 +50,44 @@ The default is what the stylesheet uses when nothing sets the property. [Theming
 | `--isometric-cylinder-depth` | `0rem` | `depth` |
 | `--isometric-cylinder-color` | `#000` | `color` |
 
+## Pyramid
+
+| Property | Default | Set by |
+| --- | --- | --- |
+| `--isometric-pyramid-width` | `0rem` | `size` |
+| `--isometric-pyramid-height` | `0rem` | `size` |
+| `--isometric-pyramid-depth` | `0rem` | `depth` |
+| `--isometric-border-size-pyramid` | `0px` | `border` |
+| `--isometric-border-style-pyramid` | `solid` | `border` |
+| `--isometric-border-color-pyramid` | `#fff` | `border` |
+
+## Ramp
+
+| Property | Default | Set by |
+| --- | --- | --- |
+| `--isometric-ramp-width` | `0rem` | `size` |
+| `--isometric-ramp-height` | `0rem` | `size` |
+| `--isometric-ramp-depth` | `0rem` | `depth` |
+| `--isometric-border-size-ramp` | `0px` | `border` |
+| `--isometric-border-style-ramp` | `solid` | `border` |
+| `--isometric-border-color-ramp` | `#fff` | `border` |
+
+## Prism
+
+| Property | Default | Set by |
+| --- | --- | --- |
+| `--isometric-prism-sides` | `4` | `sides` |
+| `--isometric-prism-size` | `0rem` | `size` |
+| `--isometric-prism-top-size` | `0rem` | `topSize`, or `size` without one |
+| `--isometric-prism-depth` | `0rem` | `depth` |
+| `--isometric-prism-outline` | none | `sides` |
+| `--isometric-prism-side` | `1` | the number of a wall |
+| `--isometric-border-size-prism` | `0px` | `border` |
+| `--isometric-border-style-prism` | `solid` | `border` |
+| `--isometric-border-color-prism` | `#fff` | `border` |
+
+The stylesheet calculates `--isometric-prism-angle` and the properties that start with `--isometric-prism-wall` from these, so don't set them yourself.
+
 ## Position
 
 | Property | Default | Set by |
@@ -60,7 +98,7 @@ The default is what the stylesheet uses when nothing sets the property. [Theming
 
 ## Border and edge
 
-These are for planes. Cubes have their own border properties.
+These are for planes. Cubes, pyramids, ramps and prisms have their own border properties.
 
 | Property | Default | Set by |
 | --- | --- | --- |

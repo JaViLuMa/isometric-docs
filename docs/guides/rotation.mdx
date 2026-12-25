@@ -5,7 +5,7 @@ description: Spin a shape around its center.
 
 import { rotationSample } from "@site/src/features/examples/samples/rotation";
 
-`rotation` turns a plane, cube or grid around its center in an endless loop:
+`rotation` turns a shape around its center in an endless loop:
 
 <Example sample={rotationSample} />
 
@@ -18,7 +18,7 @@ import { rotationSample } from "@site/src/features/examples/samples/rotation";
 
 The speed is constant, and each loop starts again at `from`. If the two angles aren't a full turn apart, the shape jumps at the end of each loop. Swap them to turn the other way.
 
-A cube shows its back as it turns, so give it all four upright sides.
+A cube shows its back as it turns, so give it all four upright sides. Pyramids and ramps need all four too, and a prism needs all its walls.
 
 Balls and cylinders have no `rotation`. Inside a rotating shape, a ball [looks squashed](../components/isometric-ball.mdx#where-to-put-a-ball) and a cylinder [comes apart](../components/isometric-cylinder.mdx#where-to-put-a-cylinder).
 

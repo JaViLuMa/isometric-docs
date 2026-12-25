@@ -1,0 +1,119 @@
+---
+title: IsometricRamp
+description: A ramp that faces the way you choose, with sides that you fill yourself.
+---
+
+import { rampSample } from "@site/src/features/examples/samples/ramp";
+import { rampDirectionsSample } from "@site/src/features/examples/samples/ramp-directions";
+
+`IsometricRamp` draws a ramp that rests on the floor. You add the sides you want to see and decide what goes on them.
+
+<Framework id="react">
+
+```tsx
+import { IsometricRamp } from "isometric-react/isometric-ramp";
+```
+
+The sides are `IsometricRamp.Side`, which comes with the same import.
+
+</Framework>
+
+<Framework id="angular">
+
+```ts
+import {
+  IsometricRamp,
+  IsometricRampSide,
+} from "isometric-angular/isometric-ramp";
+```
+
+The selector is the `isometric-ramp` attribute. `IsometricRampSide` is a directive that turns an element inside the ramp into a side.
+
+</Framework>
+
+<Example sample={rampSample} />
+
+The ramp has the same `depth` as the [cube](./isometric-cube.mdx) behind it, so its tall end meets the top of the cube.
+
+## Direction
+
+`direction` is the way the slope faces, so it points at the low end. It's `front-left` by default. These four ramps lead up to a platform, and each one faces away from it. The ramp at the front left has the direction `front-left`, and so on:
+
+<Example sample={rampDirectionsSample} />
+
+A ramp that faces `back-left` or `back-right` turns its tall wall to the viewer. You can only see its slope when the `depth` is less than about 0.8 times the length of the ramp.
+
+## Sides
+
+There are five sides: `front-left`, `front-right`, `bottom`, `back-left` and `back-right`. Their names don't change with the direction, but their shapes do:
+
+- The side that `direction` names is the slope.
+- The side across from it is the tall wall.
+- The other two are triangles.
+
+Put the sides directly inside the ramp. With another element around them, they lose their shape.
+
+Sides have no background of their own, so give each one a background.
+
+<Framework id="react">
+
+Unlike the sides of a cube, an empty side doesn't need any children.
+
+</Framework>
+
+## Put things on a side
+
+The slope is a rectangle. Planes and cubes on it tilt with it, and their `elevation` lifts them off the slope. Don't put [balls](./isometric-ball.mdx#where-to-put-a-ball) or [cylinders](./isometric-cylinder.mdx#where-to-put-a-cylinder) there, because a tilted ball looks squashed and a tilted cylinder comes apart.
+
+The triangles cut off anything outside them, and shapes on them are drawn flat, as on the slopes of a [pyramid](./isometric-pyramid.mdx#put-things-on-a-side).
+
+## Options
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `{ width, height }` | required | The width and height of the base. Percentages don't work here. |
+| `depth` | `number` or `string` | required | How tall the high end is. Percentages don't work here. |
+| `direction` | `RampDirection` | `"front-left"` | The way the slope [faces](#direction). |
+| `position` | `Position` | | Where the ramp is and how high it [floats](../guides/positioning.mdx). |
+| `border` | `Border` | | A [border](../guides/borders-and-edges.mdx) around each side. |
+| `shadow` | `Shadow` | | A [shadow](../guides/shadows.mdx) under the ramp. |
+| `shadowAnimation` | `ShadowAnimation` | | A shadow that [moves](../guides/shadow-animations.mdx). |
+| `rotation` | `Rotation` | | Spins the ramp [in a loop](../guides/rotation.mdx). |
+
+<Framework id="angular">
+
+`size` also takes a single number or string for both sides, so `[size]="4"` has a 4 by 4 base.
+
+</Framework>
+
+Ramps have no `edge` option.
+
+<Framework id="react">
+
+`IsometricRamp` also takes `as` to [change its element](../guides/html-elements.mdx), plus every prop of that element.
+
+</Framework>
+
+### Side options
+
+<Framework id="react">
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `side` | `RampSides` | required | Which side to draw. |
+| `border` | `Border` | | A [border](../guides/borders-and-edges.mdx#a-border-for-one-side) for this side only. |
+| `children` | `ReactNode` | | What goes on the side. |
+| `as` | `ElementType` | `"div"` | The [element to render](../guides/html-elements.mdx). |
+
+Other props, such as `style` and `className`, go on the side's element.
+
+</Framework>
+
+<Framework id="angular">
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `isometricRampSide` | `RampSides` | required | Which side to draw. |
+| `border` | `Border` | | A [border](../guides/borders-and-edges.mdx#a-border-for-one-side) for this side only. |
+
+</Framework>

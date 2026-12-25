@@ -1,0 +1,126 @@
+---
+title: IsometricPrism
+description: An upright column with as many walls as you want, which can also close to a point.
+---
+
+import { prismSample } from "@site/src/features/examples/samples/prism";
+import { prismTopsSample } from "@site/src/features/examples/samples/prism-tops";
+
+`IsometricPrism` draws an upright prism that rests on the floor. `sides` sets how many walls it has. You add the ones you want to see and decide what goes on them.
+
+<Framework id="react">
+
+```tsx
+import { IsometricPrism } from "isometric-react/isometric-prism";
+```
+
+The sides are `IsometricPrism.Side`, which comes with the same import.
+
+</Framework>
+
+<Framework id="angular">
+
+```ts
+import {
+  IsometricPrism,
+  IsometricPrismSide,
+} from "isometric-angular/isometric-prism";
+```
+
+The selector is the `isometric-prism` attribute. `IsometricPrismSide` is a component that turns an element inside the prism into a side.
+
+</Framework>
+
+<Example sample={prismSample} />
+
+The tower is two prisms with 6 walls. The roof has a `topSize` of 0, which closes it to a point.
+
+## Sides
+
+A side is `top`, `bottom` or the number of a wall. Wall 1 faces front-left, and the numbers continue to the right around the prism.
+
+<Framework id="react">
+
+Write the number in braces and the names as strings: `side={1}` and `side="top"`.
+
+</Framework>
+
+<Framework id="angular">
+
+Bind the number with brackets and write the names without them: `[isometricPrismSide]="1"` and `isometricPrismSide="top"`.
+
+</Framework>
+
+You only need the walls that face the viewer, unless the prism [rotates](../guides/rotation.mdx). The number isn't checked against `sides`, so wall 7 of a prism with 6 walls ends up in the place of wall 1.
+
+Sides have no background of their own, so give each one a background.
+
+<Framework id="react">
+
+Unlike the sides of a cube, an empty side doesn't need any children.
+
+</Framework>
+
+## Narrow the top
+
+`topSize` is the size of the top. It's the same as `size` by default, and it can't be larger. These prisms have a `size` of 4 and a `topSize` of 4, 2 and 0:
+
+<Example sample={prismTopsSample} />
+
+The lower and wider a prism with a narrow top is, the more of its back walls you can see, so add those too.
+
+With a `topSize`, put the walls directly inside the prism. With another element around them, they lose their shape.
+
+## Put things on a prism
+
+To stand a shape on top, put it directly inside the prism with an `elevation` of twice the prism's `depth`. Positions are measured from the back corner of the square around the prism. [Balls](./isometric-ball.mdx) and [cylinders](./isometric-cylinder.mdx) can go there too, as long as the prism doesn't rotate.
+
+The `top` and `bottom` sides are cut to the prism's outline. Shapes on them are drawn flat, so their `elevation` does nothing.
+
+Walls are rectangles, and shapes on them can be raised. With a `topSize`, walls are cut to shape and work like the slopes of a [pyramid](./isometric-pyramid.mdx#put-things-on-a-side).
+
+## Options
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `sides` | `number` | required | How many walls the prism has. A whole number, 3 or more. Anything else throws an error. |
+| `size` | `number` or `string` | required | The diameter of the circle through the corners of the base. Percentages don't work here. |
+| `depth` | `number` or `string` | required | How tall the prism stands. Percentages don't work here. |
+| `topSize` | `number` or `string` | same as `size` | The [size of the top](#narrow-the-top). `0` closes the prism to a point. |
+| `position` | `Position` | | Where the prism is and how high it [floats](../guides/positioning.mdx). |
+| `border` | `Border` | | A [border](../guides/borders-and-edges.mdx) around each side. |
+| `shadow` | `Shadow` | | A [shadow](../guides/shadows.mdx) under the prism. |
+| `shadowAnimation` | `ShadowAnimation` | | A shadow that [moves](../guides/shadow-animations.mdx). |
+| `rotation` | `Rotation` | | Spins the prism [in a loop](../guides/rotation.mdx). |
+
+Prisms have no `edge` option.
+
+<Framework id="react">
+
+`IsometricPrism` also takes `as` to [change its element](../guides/html-elements.mdx), plus every prop of that element.
+
+</Framework>
+
+### Side options
+
+<Framework id="react">
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `side` | `PrismSides` | required | The number of a wall, `top` or `bottom`. |
+| `border` | `Border` | | A [border](../guides/borders-and-edges.mdx#a-border-for-one-side) for this side only. |
+| `children` | `ReactNode` | | What goes on the side. |
+| `as` | `ElementType` | `"div"` | The [element to render](../guides/html-elements.mdx). |
+
+Other props, such as `style` and `className`, go on the side's element.
+
+</Framework>
+
+<Framework id="angular">
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `isometricPrismSide` | `PrismSides` | required | The number of a wall, `top` or `bottom`. |
+| `border` | `Border` | | A [border](../guides/borders-and-edges.mdx#a-border-for-one-side) for this side only. |
+
+</Framework>

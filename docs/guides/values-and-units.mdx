@@ -7,7 +7,7 @@ Most options take a number or a string. A number gets a default unit:
 
 | Option | Unit |
 | --- | --- |
-| `size`, `depth` of a cube or cylinder | `rem` |
+| `size`, `topSize`, `depth` of a shape | `rem` |
 | `position`: `top`, `left`, `elevation` | `rem` |
 | `shadow`: `distance` | `rem` |
 | `shadowAnimation`: `from`, `to` | `rem` |
@@ -39,6 +39,6 @@ A string that only contains a number gets the same unit, so `"2"` and `2` do the
 
 </Framework>
 
-A few options have no unit. `spacingX` and `spacingY` multiply a shadow's distance, and a grid's `sizeMultiplier` counts cells.
+A few options have no unit. `spacingX` and `spacingY` multiply a shadow's distance, a grid's `sizeMultiplier` counts cells, and a prism's `sides` counts walls.
 
 `rem` follows the font size of the root element. Scenes grow and shrink with it, and so does the text in them.

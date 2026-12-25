@@ -42,6 +42,9 @@ import type {
   PlaneOrientation,
   PlaneShape,
 } from "isometric-angular/isometric-plane";
+import type { PrismSides } from "isometric-angular/isometric-prism";
+import type { PyramidSides } from "isometric-angular/isometric-pyramid";
+import type { RampDirection, RampSides } from "isometric-angular/isometric-ramp";
 
 const position: Position = { top: 1, left: 1, elevation: 4 };
 const shadow: Shadow = { distance: 2, spacingX: 0, spacingY: 0 };
@@ -67,13 +70,13 @@ interface SizeMultiplier {
 
 <Framework id="react">
 
-Planes and cubes take `SizeAsObject`. `SizeMultiplier` is for grids.
+Planes, cubes, pyramids and ramps take `SizeAsObject`. `SizeMultiplier` is for grids.
 
 </Framework>
 
 <Framework id="angular">
 
-Planes and cubes take `SizeProps`. `SizeMultiplier` is for grids.
+Planes, cubes, pyramids and ramps take `SizeProps`. `SizeMultiplier` is for grids.
 
 </Framework>
 
@@ -105,6 +108,36 @@ type CubeSides =
   | "bottom"
   | "back-left"
   | "back-right";
+```
+
+## Pyramid sides
+
+```ts
+type PyramidSides =
+  | "front-left"
+  | "front-right"
+  | "bottom"
+  | "back-left"
+  | "back-right";
+```
+
+## Ramp options
+
+```ts
+type RampDirection = "front-left" | "front-right" | "back-left" | "back-right";
+
+type RampSides =
+  | "front-left"
+  | "front-right"
+  | "bottom"
+  | "back-left"
+  | "back-right";
+```
+
+## Prism sides
+
+```ts
+type PrismSides = number | "top" | "bottom";
 ```
 
 ## Border and edge
