@@ -12,7 +12,7 @@ export default function Home() {
       <Hero />
       <main className={styles.main}>
         <section>
-          <Heading as="h2">Four shapes to build with</Heading>
+          <Heading as="h2">Five shapes to build with</Heading>
           <ComponentOverview />
         </section>
         <section className={styles.code}>

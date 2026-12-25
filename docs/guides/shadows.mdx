@@ -1,6 +1,6 @@
 ---
 title: Shadows
-description: Add a soft shadow under a plane, cube, grid or ball.
+description: Add a soft shadow under a plane, cube, grid, ball or cylinder.
 ---
 
 import { shadowsSample } from "@site/src/features/examples/samples/shadows";
@@ -23,7 +23,7 @@ All three are required.
 
 A shape rises by [half of its elevation](./positioning.mdx#elevation), so a shadow lands on the floor when its `distance` is half the shape's `elevation`. The tile above has an `elevation` of 6 and a `distance` of 3.
 
-A [ball](../components/isometric-ball.mdx) that rests on the floor can have a shadow too, with a `distance` of 0.
+A [ball](../components/isometric-ball.mdx) that rests on the floor can have a shadow too, with a `distance` of 0. A [cylinder](../components/isometric-cylinder.mdx) on the floor would cover that shadow, so it doesn't need one.
 
 ## Distance and softness
 

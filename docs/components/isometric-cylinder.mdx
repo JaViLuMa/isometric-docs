@@ -1,0 +1,92 @@
+---
+title: IsometricCylinder
+description: An upright cylinder shaded from a single color.
+---
+
+import { cylinderSample } from "@site/src/features/examples/samples/cylinder";
+
+`IsometricCylinder` draws an upright cylinder that rests on the floor. The lighter top and the darker sides are mixed from its `color`.
+
+<Framework id="react">
+
+```tsx
+import { IsometricCylinder } from "isometric-react/isometric-cylinder";
+```
+
+</Framework>
+
+<Framework id="angular">
+
+```ts
+import { IsometricCylinder } from "isometric-angular/isometric-cylinder";
+```
+
+The selector is the `isometric-cylinder` attribute.
+
+</Framework>
+
+<Example sample={cylinderSample} />
+
+The amber cylinder has a ball on top. The blue one has an `elevation` of 6, which lifts it by 3rem, and its shadow has a `distance` of 3 to reach the floor.
+
+## Put things on top
+
+Everything inside a cylinder goes on its top. Positions are measured from the back corner of the square around it. The ball above has a `size` of 2 on a cylinder with a `size` of 4, so a `top` and `left` of 1 put it in the middle.
+
+Text starts in that corner too, which is outside the circle. Center it with CSS:
+
+```css
+.pedestal > .isometric-cylinder-cap {
+  display: grid;
+  place-items: center;
+}
+```
+
+The top doesn't cut off what's on it, so content can stick out past the edge.
+
+## Where to put a cylinder
+
+Put cylinders directly inside [Isometric](./isometric.mdx), on a plane that lies flat or on top of another cylinder.
+
+A cylinder's wall is a flat rectangle that faces the viewer, and its shading makes it look round. Walls and rotating shapes turn everything inside them, so the wall of a cylinder in there no longer lines up with its top. That's also why cylinders have no `rotation` option.
+
+## Options
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `number` or `string` | required | The diameter. Percentages don't work here. |
+| `depth` | `number` or `string` | required | How tall the cylinder stands. Percentages don't work here. |
+| `color` | `string` | `"#000"` | The color of the cylinder. |
+| `position` | `Position` | | Where the cylinder is and how high it [floats](../guides/positioning.mdx). |
+| `shadow` | `Shadow` | | A [shadow](../guides/shadows.mdx) under the cylinder. |
+| `shadowAnimation` | `ShadowAnimation` | | A shadow that [moves](../guides/shadow-animations.mdx). |
+
+Cylinders have no `border`, `edge` or `rotation` option.
+
+<Framework id="react">
+
+`IsometricCylinder` also takes `as` to [change its element](../guides/html-elements.mdx), plus every prop of that element.
+
+</Framework>
+
+## Style a cylinder with CSS
+
+The element itself lies on the floor, so a `background` or `border` on it shows up there. The cylinder is drawn by its `::before` and by an element inside it, `.isometric-cylinder-cap`. To change the color, set `--isometric-cylinder-color` on both:
+
+```css
+.pedestal:hover::before,
+.pedestal:hover > .isometric-cylinder-cap {
+  --isometric-cylinder-color: #ffc9a3;
+}
+```
+
+Don't use `filter`, `opacity` or `overflow: hidden` on a cylinder or its cap. They make the browser flatten what's inside, and the wall disappears.
+
+Browsers give buttons a border and a background. Remove both when a cylinder is a `button`:
+
+```css
+.pedestal {
+  border: 0;
+  background: none;
+}
+```

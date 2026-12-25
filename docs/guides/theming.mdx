@@ -11,7 +11,7 @@ The components write their options to CSS custom properties on each element, and
 
 ## Override a style
 
-To change how a shape looks in one state, set the CSS property itself. The tile above changes its `background` on hover. Balls are [styled a little differently](../components/isometric-ball.mdx#style-a-ball-with-css).
+To change how a shape looks in one state, set the CSS property itself. The tile above changes its `background` on hover. [Balls](../components/isometric-ball.mdx#style-a-ball-with-css) and [cylinders](../components/isometric-cylinder.mdx#style-a-cylinder-with-css) are styled a little differently.
 
 Changing the custom property from a stylesheet wouldn't work there. The component writes `--isometric-plane-color` in the element's `style`, and that wins over a stylesheet.
 
@@ -33,6 +33,7 @@ Some are always written because the option is required or has a default:
 | `IsometricCube` | width, height, depth |
 | `IsometricGrid` | cell size, columns, rows, color, line thickness |
 | `IsometricBall` | size, color |
+| `IsometricCylinder` | size, depth, color |
 
 Set `--isometric-border-size-cube` on the cube itself, as the example does with `.blueprint .isometric-cube`. Every cube resets it to `0px`, so a value on a parent has no effect.
 

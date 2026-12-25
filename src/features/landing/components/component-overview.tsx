@@ -2,6 +2,7 @@ import Link from "@docusaurus/Link";
 import Heading from "@theme/Heading";
 import { Isometric } from "isometric-react/isometric";
 import { IsometricBall } from "isometric-react/isometric-ball";
+import { IsometricCylinder } from "isometric-react/isometric-cylinder";
 import { IsometricGrid } from "isometric-react/isometric-grid";
 import { IsometricPlane } from "isometric-react/isometric-plane";
 import { Block } from "./block";
@@ -58,6 +59,20 @@ const components = [
         position={{ top: -0.5, left: -0.5 }}
         shadow={{ distance: 0, spacingX: 0, spacingY: 0 }}
         size={4}
+      />
+    ),
+  },
+  {
+    name: "IsometricCylinder",
+    path: "/docs/components/isometric-cylinder",
+    description:
+      "An upright cylinder shaded from one color. Stack other shapes on its top.",
+    scene: (
+      <IsometricCylinder
+        color="#ffc9a3"
+        depth={3}
+        position={{ top: -0.5, left: -0.5 }}
+        size={3.5}
       />
     ),
   },

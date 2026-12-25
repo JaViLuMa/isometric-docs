@@ -5,7 +5,7 @@ description: Place shapes along the floor and lift them off it.
 
 import { positioningSample } from "@site/src/features/examples/samples/positioning";
 
-`position` moves a plane, cube, grid or ball. Its three fields are directions in the scene, not on the screen:
+`position` moves a plane, cube, grid, ball or cylinder. Its three fields are directions in the scene, not on the screen:
 
 | Field | Moves the shape on screen |
 | --- | --- |
@@ -19,14 +19,14 @@ All three are `0` by default, and negative values go the other way.
 
 ## Where positions start
 
-Positions are measured to a shape's back corner, the one furthest up the screen. For a ball, that's the back corner of the square it stands on.
+Positions are measured to a shape's back corner, the one furthest up the screen. For a ball or cylinder, that's the back corner of the square it stands on.
 
-For shapes directly inside [Isometric](../components/isometric.mdx), they start at the center of the container. To center a shape there, set `top` to minus half its height and `left` to minus half its width. For a ball, set both to minus half its `size`.
+For shapes directly inside [Isometric](../components/isometric.mdx), they start at the center of the container. To center a shape there, set `top` to minus half its height and `left` to minus half its width. For a ball or cylinder, set both to minus half its `size`.
 
-Shapes inside a plane are measured from that plane's back corner and move along with it. The three tiles above are inside the gray floor.
+Shapes inside a plane are measured from that plane's back corner and move along with it. The three tiles above are inside the gray floor. Shapes inside a cylinder work the same way, but [sit on its top](../components/isometric-cylinder.mdx#put-things-on-top).
 
 ## Elevation
 
 A shape rises by half of its `elevation`. The top tile above has an `elevation` of 6 and floats 3rem over the floor.
 
-To put something on top of a cube with a `depth` of 4, give it an `elevation` of 8.
+To put something on top of a cube with a `depth` of 4, give it an `elevation` of 8. Shapes inside a cylinder are on top of it already.
