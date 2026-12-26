@@ -14,9 +14,9 @@ export function Hero() {
           Build isometric scenes out of HTML
         </Heading>
         <p className={styles.description}>
-          Planes, cubes, grids, balls, cylinders, pyramids, ramps and prisms for
-          React and Angular, drawn with CSS 3D transforms. Every surface is a
-          real element, like the light switch in this room.
+          Planes, cubes, grids, balls, cylinders, pyramids, ramps, roofs and
+          prisms for React and Angular, drawn with CSS 3D transforms. Every
+          surface is a real element, like the light switch in this room.
         </p>
         {FRAMEWORKS.map(({ id, packageName }) => (
           <Framework id={id} key={id}>

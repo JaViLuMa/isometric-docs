@@ -36,9 +36,10 @@ Some are always written because the option is required or has a default:
 | `IsometricCylinder` | size, depth, color |
 | `IsometricPyramid` | width, height, depth |
 | `IsometricRamp` | width, height, depth |
+| `IsometricRoof` | width, height, depth |
 | `IsometricPrism` | sides, size, top size, depth, outline |
 
-Set `--isometric-border-size-cube` on the cube itself, as the example does with `.blueprint .isometric-cube`. Every cube resets it to `0px`, so a value on a parent has no effect. Pyramids, ramps and prisms do the same with their own border size.
+Set `--isometric-border-size-cube` on the cube itself, as the example does with `.blueprint .isometric-cube`. Every cube resets it to `0px`, so a value on a parent has no effect. Pyramids, ramps, roofs and prisms do the same with their own border size.
 
 The border's style and color are inherited, and so is `--isometric-plane-radius`. Those can be set once on a parent.
 

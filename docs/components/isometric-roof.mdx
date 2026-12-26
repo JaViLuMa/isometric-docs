@@ -1,0 +1,127 @@
+---
+title: IsometricRoof
+description: A gable roof for a house, or a tent on the floor, with sides that you fill yourself.
+---
+
+import { roofSample } from "@site/src/features/examples/samples/roof";
+import { roofDirectionsSample } from "@site/src/features/examples/samples/roof-directions";
+import { tentSample } from "@site/src/features/examples/samples/tent";
+
+`IsometricRoof` draws a gable roof: two slopes that meet in a ridge, with a triangle at each end. You add the sides you want to see and decide what goes on them.
+
+<Framework id="react">
+
+```tsx
+import { IsometricRoof } from "isometric-react/isometric-roof";
+```
+
+The sides are `IsometricRoof.Side`, which comes with the same import.
+
+</Framework>
+
+<Framework id="angular">
+
+```ts
+import {
+  IsometricRoof,
+  IsometricRoofSide,
+} from "isometric-angular/isometric-roof";
+```
+
+The selector is the `isometric-roof` attribute. `IsometricRoofSide` is a directive that turns an element inside the roof into a side.
+
+</Framework>
+
+<Example sample={roofSample} />
+
+The [cube](./isometric-cube.mdx) under the roof has a `depth` of 3, so the roof belongs at an `elevation` of 6. At 5.9 it sits 0.05rem lower, which hides the thin line that browsers can draw between a gable and a wall of the same color.
+
+## Direction
+
+`direction` is the way a slope faces, `front-left` or `front-right`. It's `front-left` by default. The slopes here are yellow:
+
+<Example sample={roofDirectionsSample} />
+
+A roof has a slope on both sides of its ridge, so it looks the same from the back. That's why it has two directions and not four like a [ramp](./isometric-ramp.mdx#direction).
+
+## Sides
+
+There are five sides: `front-left`, `front-right`, `bottom`, `back-left` and `back-right`. Their names don't change with the direction, but their shapes do:
+
+- The side that `direction` names and the side across from it are the slopes.
+- The other two are the gables, the triangles at the ends.
+
+The two front sides are usually all you need. When the `depth` is less than about 0.4 times the base, measured across the ridge, you can see the back slope too, so add it.
+
+Put the sides directly inside the roof. With another element around them, they lose their shape.
+
+Sides have no background of their own, so give each one a background.
+
+<Framework id="react">
+
+Unlike the sides of a cube, an empty side doesn't need any children.
+
+</Framework>
+
+## Make a tent
+
+A roof that rests on the floor is a tent. Leave out the gable in front to see inside, and add the bottom and the back sides:
+
+<Example sample={tentSample} />
+
+## Put things on a side
+
+The slopes are rectangles. Planes and cubes on them tilt with them, and their `elevation` lifts them off the slope. Don't put [balls](./isometric-ball.mdx#where-to-put-a-ball) or [cylinders](./isometric-cylinder.mdx#where-to-put-a-cylinder) there, because a tilted ball looks squashed and a tilted cylinder comes apart.
+
+The gables cut off anything outside them, and shapes on them are drawn flat, as on the slopes of a [pyramid](./isometric-pyramid.mdx#put-things-on-a-side).
+
+## Options
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `{ width, height }` | required | The width and height of the base. Percentages don't work here. |
+| `depth` | `number` or `string` | required | How high the ridge is above the base. Percentages don't work here. |
+| `direction` | `RoofDirection` | `"front-left"` | The way a slope [faces](#direction). |
+| `position` | `Position` | | Where the roof is and how high it [floats](../guides/positioning.mdx). |
+| `border` | `Border` | | A [border](../guides/borders-and-edges.mdx) around each side. |
+| `shadow` | `Shadow` | | A [shadow](../guides/shadows.mdx) under the roof. |
+| `shadowAnimation` | `ShadowAnimation` | | A shadow that [moves](../guides/shadow-animations.mdx). |
+| `rotation` | `Rotation` | | Spins the roof [in a loop](../guides/rotation.mdx). |
+
+<Framework id="angular">
+
+`size` also takes a single number or string for both sides, so `[size]="4"` has a 4 by 4 base.
+
+</Framework>
+
+Roofs have no `edge` option.
+
+<Framework id="react">
+
+`IsometricRoof` also takes `as` to [change its element](../guides/html-elements.mdx), plus every prop of that element.
+
+</Framework>
+
+### Side options
+
+<Framework id="react">
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `side` | `RoofSides` | required | Which side to draw. |
+| `border` | `Border` | | A [border](../guides/borders-and-edges.mdx#a-border-for-one-side) for this side only. |
+| `children` | `ReactNode` | | What goes on the side. |
+| `as` | `ElementType` | `"div"` | The [element to render](../guides/html-elements.mdx). |
+
+Other props, such as `style` and `className`, go on the side's element.
+
+</Framework>
+
+<Framework id="angular">
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `isometricRoofSide` | `RoofSides` | required | Which side to draw. |
+| `border` | `Border` | | A [border](../guides/borders-and-edges.mdx#a-border-for-one-side) for this side only. |
+
+</Framework>

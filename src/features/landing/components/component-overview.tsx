@@ -8,6 +8,7 @@ import { IsometricPlane } from "isometric-react/isometric-plane";
 import { IsometricPrism } from "isometric-react/isometric-prism";
 import { IsometricPyramid } from "isometric-react/isometric-pyramid";
 import { IsometricRamp } from "isometric-react/isometric-ramp";
+import { IsometricRoof } from "isometric-react/isometric-roof";
 import { Block } from "./block";
 import styles from "./component-overview.module.css";
 
@@ -121,6 +122,28 @@ const components = [
           style={{ background: "#3f6fc0" }}
         />
       </IsometricRamp>
+    ),
+  },
+  {
+    name: "IsometricRoof",
+    path: "/docs/components/isometric-roof",
+    description:
+      "A gable roof for a house. Put it on the floor and you have a tent.",
+    scene: (
+      <IsometricRoof
+        depth={3.5}
+        position={{ top: -1, left: -1 }}
+        size={{ width: 5, height: 4.5 }}
+      >
+        <IsometricRoof.Side
+          side="front-left"
+          style={{ background: "#ffc9a3" }}
+        />
+        <IsometricRoof.Side
+          side="front-right"
+          style={{ background: "#bd7d53" }}
+        />
+      </IsometricRoof>
     ),
   },
   {
