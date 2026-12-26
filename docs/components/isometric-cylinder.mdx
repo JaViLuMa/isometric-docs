@@ -42,11 +42,17 @@ Text starts in that corner too, which is outside the circle. Center it with CSS:
 }
 ```
 
+<Framework id="angular">
+
+Put this in a global stylesheet. The cylinder adds the cap itself, so the `styles` of your own component don't reach it.
+
+</Framework>
+
 The top doesn't cut off what's on it, so content can stick out past the edge.
 
 ## Where to put a cylinder
 
-Put cylinders directly inside [Isometric](./isometric.mdx), on a plane that lies flat, or on top of another cylinder or a [prism](./isometric-prism.mdx#put-things-on-a-prism).
+Put cylinders directly inside [Isometric](./isometric.mdx), on a plane or a [polygon](./isometric-polygon.mdx) that lies flat, or on top of another cylinder or a [prism](./isometric-prism.mdx#put-things-on-a-prism).
 
 A cylinder's wall is a flat rectangle that faces the viewer, and its shading makes it look round. Walls and rotating shapes turn everything inside them, so the wall of a cylinder in there no longer lines up with its top. That's also why cylinders have no `rotation` option.
 
@@ -79,6 +85,12 @@ The element itself lies on the floor, so a `background` or `border` on it shows 
   --isometric-cylinder-color: #ffc9a3;
 }
 ```
+
+<Framework id="angular">
+
+This has to be in a global stylesheet too, because of the cap.
+
+</Framework>
 
 Don't use `filter`, `opacity` or `overflow: hidden` on a cylinder or its cap. They make the browser flatten what's inside, and the wall disappears.
 

@@ -3,6 +3,7 @@ title: Positioning
 description: Place shapes along the floor and lift them off it.
 ---
 
+import { cellsSample } from "@site/src/features/examples/samples/cells";
 import { positioningSample } from "@site/src/features/examples/samples/positioning";
 
 `position` moves a shape. Its three fields are directions in the scene, not on the screen:
@@ -19,9 +20,9 @@ All three are `0` by default, and negative values go the other way.
 
 ## Where positions start
 
-Positions are measured to a shape's back corner, the one furthest up the screen. For a ball, cylinder or prism, that's the back corner of the square around its base.
+Positions are measured to a shape's back corner, the one furthest up the screen. For a ball, cylinder or prism, that's the back corner of the square around its base. For a polygon, it's the back corner of the square around it.
 
-For shapes directly inside [Isometric](../components/isometric.mdx), they start at the center of the container. To center a shape there, set `top` to minus half its height and `left` to minus half its width. For a ball, cylinder or prism, set both to minus half its `size`.
+For shapes directly inside [Isometric](../components/isometric.mdx), they start at the center of the container. To center a shape there, set `top` to minus half its height and `left` to minus half its width. For a ball, cylinder, prism or polygon, set both to minus half its `size`.
 
 Shapes inside a plane are measured from that plane's back corner and move along with it. The three tiles above are inside the gray floor. Shapes inside a cylinder work the same way, but [sit on its top](../components/isometric-cylinder.mdx#put-things-on-top).
 
@@ -30,3 +31,46 @@ Shapes inside a plane are measured from that plane's back corner and move along 
 A shape rises by half of its `elevation`. The top tile above has an `elevation` of 6 and floats 3rem over the floor.
 
 To put something on top of a cube with a `depth` of 4, give it an `elevation` of 8. A [prism](../components/isometric-prism.mdx#put-things-on-a-prism) works the same way. Shapes inside a cylinder are on top of it already.
+
+## Line shapes up on a grid
+
+In a scene made of tiles, `getCellPosition` works out the `position` of a shape from its column and row.
+
+<Framework id="react">
+
+```tsx
+import { getCellPosition } from "isometric-react/isometric-cell";
+```
+
+</Framework>
+
+<Framework id="angular">
+
+```ts
+import { getCellPosition } from "isometric-angular";
+```
+
+Call it in the component's class, as in this example, because templates can't use imported functions directly.
+
+</Framework>
+
+<Example sample={cellsSample} />
+
+The first argument is a cell:
+
+| Field | What it counts |
+| --- | --- |
+| `x` | tiles along `left` |
+| `y` | tiles along `top` |
+| `z` | levels up from the floor, `0` by default |
+
+The second argument is the length of a tile. It can be a number or a CSS length such as `"40px"`, but not a percentage. A level is as high as a tile is long.
+
+The function is optional. It returns an ordinary `position`, so you can mix it with positions you write yourself.
+
+### Shapes that don't fill a tile
+
+A shape's back corner goes in the back corner of its cell. Cells can be fractions and negative numbers, so you can move a shape from there:
+
+- To center a smaller shape on its tile, add `(tile - size) / 2 / tile` to `x` and `y`. For a `size` of 1 on a tile of 2, that's 0.25.
+- To stack shapes that aren't as high as a tile is long, divide their `depth` by the tile. On top of a shape with a `depth` of 3 on a tile of 4, `z` is 0.75.

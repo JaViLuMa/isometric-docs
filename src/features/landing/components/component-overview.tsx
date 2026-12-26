@@ -5,6 +5,7 @@ import { IsometricBall } from "isometric-react/isometric-ball";
 import { IsometricCylinder } from "isometric-react/isometric-cylinder";
 import { IsometricGrid } from "isometric-react/isometric-grid";
 import { IsometricPlane } from "isometric-react/isometric-plane";
+import { IsometricPolygon } from "isometric-react/isometric-polygon";
 import { IsometricPrism } from "isometric-react/isometric-prism";
 import { IsometricPyramid } from "isometric-react/isometric-pyramid";
 import { IsometricRamp } from "isometric-react/isometric-ramp";
@@ -25,6 +26,21 @@ const components = [
         position={{ top: -2.5, left: -2.5 }}
         shape="rounded"
         size={{ width: 5, height: 5 }}
+      />
+    ),
+  },
+  {
+    name: "IsometricPolygon",
+    path: "/docs/components/isometric-polygon",
+    description:
+      "A flat shape with as many sides as you want. Put hexagons together to make a map.",
+    scene: (
+      <IsometricPolygon
+        color="#9ec5fe"
+        edge={{ depth: 8, color: "#6a9be8" }}
+        position={{ top: -2.75, left: -2.75 }}
+        sides={6}
+        size={5.5}
       />
     ),
   },

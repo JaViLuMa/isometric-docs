@@ -91,6 +91,16 @@ interface Position {
 }
 ```
 
+`Cell` is what [`getCellPosition`](../guides/positioning.mdx#line-shapes-up-on-a-grid) turns into a `Position`:
+
+```ts
+interface Cell {
+  x: number;
+  y: number;
+  z?: number;
+}
+```
+
 ## Plane options
 
 ```ts
@@ -98,6 +108,8 @@ type PlaneOrientation = "floor" | "wall-left" | "wall-right";
 
 type PlaneShape = "rect" | "circle" | "rounded";
 ```
+
+Polygons take a `PlaneOrientation` too.
 
 ## Cube sides
 

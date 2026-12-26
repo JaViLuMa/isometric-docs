@@ -11,7 +11,7 @@ The components write their options to CSS custom properties on each element, and
 
 ## Override a style
 
-To change how a shape looks in one state, set the CSS property itself. The tile above changes its `background` on hover. [Balls](../components/isometric-ball.mdx#style-a-ball-with-css) and [cylinders](../components/isometric-cylinder.mdx#style-a-cylinder-with-css) are styled a little differently.
+To change how a shape looks in one state, set the CSS property itself. The tile above changes its `background` on hover. [Polygons](../components/isometric-polygon.mdx#style-a-polygon-with-css), [balls](../components/isometric-ball.mdx#style-a-ball-with-css) and [cylinders](../components/isometric-cylinder.mdx#style-a-cylinder-with-css) are styled a little differently.
 
 Changing the custom property from a stylesheet wouldn't work there. The component writes `--isometric-plane-color` in the element's `style`, and that wins over a stylesheet.
 
@@ -30,6 +30,7 @@ Some are always written because the option is required or has a default:
 | Component | Always written |
 | --- | --- |
 | `IsometricPlane` | width, height, color |
+| `IsometricPolygon` | sides, width, height, color, outline |
 | `IsometricCube` | width, height, depth |
 | `IsometricGrid` | cell size, columns, rows, color, line thickness |
 | `IsometricBall` | size, color |
@@ -39,7 +40,7 @@ Some are always written because the option is required or has a default:
 | `IsometricRoof` | width, height, depth |
 | `IsometricPrism` | sides, size, top size, depth, outline |
 
-Set `--isometric-border-size-cube` on the cube itself, as the example does with `.blueprint .isometric-cube`. Every cube resets it to `0px`, so a value on a parent has no effect. Pyramids, ramps, roofs and prisms do the same with their own border size.
+Set `--isometric-border-size-cube` on the cube itself, as the example does with `.blueprint .isometric-cube`. Every cube resets it to `0px`, so a value on a parent has no effect. Pyramids, ramps, roofs and prisms do the same with their own border size. A polygon only draws a border when it has the `border` option, so its border can't be added from a stylesheet.
 
 The border's style and color are inherited, and so is `--isometric-plane-radius`. Those can be set once on a parent.
 

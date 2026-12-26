@@ -33,6 +33,8 @@ The selector is the `isometric-grid` attribute.
 
 The grid draws one cell unless you set `sizeMultiplier`.
 
+To place shapes in the cells, use [`getCellPosition`](../guides/positioning.mdx#line-shapes-up-on-a-grid) with the grid's `size` as the tile.
+
 ## Line thickness
 
 `lineweight` is `1px` by default. A plain number is a percentage of the cell, so `lineweight` 2 on a cell of `5rem` draws lines `0.1rem` thick. Each cell draws lines on all four of its sides, so the lines between two cells are twice as thick as the ones around the outside.

@@ -1,0 +1,88 @@
+---
+title: IsometricPolygon
+description: A flat polygon with as many sides as you want, such as a hexagon.
+---
+
+import { hexagonGridSample } from "@site/src/features/examples/samples/hexagon-grid";
+import { polygonSample } from "@site/src/features/examples/samples/polygon";
+
+`IsometricPolygon` draws a flat polygon with equal sides. It lies on the floor by default and can stand up as a wall, like a [plane](./isometric-plane.mdx).
+
+<Framework id="react">
+
+```tsx
+import { IsometricPolygon } from "isometric-react/isometric-polygon";
+```
+
+</Framework>
+
+<Framework id="angular">
+
+```ts
+import { IsometricPolygon } from "isometric-angular/isometric-polygon";
+```
+
+The selector is the `isometric-polygon` attribute.
+
+</Framework>
+
+<Example sample={polygonSample} />
+
+`size` is the diameter of the circle through the corners. One side always faces front-left, like wall 1 of a prism.
+
+## Build a hexagon grid
+
+Hexagons fill a floor without gaps. Place the columns 0.75 times the `size` apart and the rows 0.866 times, and start every second column half a row lower:
+
+<Example sample={hexagonGridSample} />
+
+Only the polygon you see reacts to clicks and hovering. The empty corners around it don't, so they never cover a neighbor.
+
+## Put things on a polygon
+
+Content is laid out in the square around the polygon, and positions are measured from the back corner of that square. Text starts in that corner too, which is outside the polygon. The first example centers it with CSS grid.
+
+Nothing is cut off at the polygon's sides, so content can stick out past them.
+
+A polygon covers the top of a [prism](./isometric-prism.mdx) with the same `sides` and `size`. Put it directly inside the prism with an `elevation` of twice the prism's `depth`. Shapes on it can be raised, which isn't possible on the prism's own `top` side.
+
+## Options
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `sides` | `number` | required | How many sides the polygon has. A whole number, 3 or more. Anything else throws an error. |
+| `size` | `number` or `string` | required | The diameter of the circle through the corners. |
+| `color` | `string` | `"#000"` | Any CSS background, usually a color. |
+| `orientation` | `"floor"`, `"wall-left"` or `"wall-right"` | `"floor"` | Stands the polygon up as a [wall](../guides/walls.mdx). |
+| `position` | `Position` | | Where the polygon is and how high it [floats](../guides/positioning.mdx). |
+| `border` | `Border` | | A [border](../guides/borders-and-edges.mdx) around the polygon. |
+| `edge` | `Edge` | | A second layer underneath that makes the polygon look [thick](../guides/borders-and-edges.mdx#edges). |
+| `shadow` | `Shadow` | | A [shadow](../guides/shadows.mdx) under the polygon. |
+| `shadowAnimation` | `ShadowAnimation` | | A shadow that [moves](../guides/shadow-animations.mdx). |
+| `rotation` | `Rotation` | | Spins the polygon [in a loop](../guides/rotation.mdx). |
+
+<Framework id="react">
+
+`IsometricPolygon` also takes `as` to [change its element](../guides/html-elements.mdx), plus every prop of that element.
+
+</Framework>
+
+## Style a polygon with CSS
+
+The element itself is the square around the polygon, so a `background` or `border` on it shows up as a square. The part you see is an element inside it, `.isometric-polygon-face`. To change the color, style that one:
+
+```css
+.tile:hover > .isometric-polygon-face {
+  background: #f4b860;
+}
+```
+
+<Framework id="angular">
+
+Put this in a global stylesheet. The polygon adds the face itself, so the `styles` of your own component don't reach it.
+
+</Framework>
+
+For a border, use the `border` option instead of CSS.
+
+Don't use `filter`, `opacity`, `clip-path` or `overflow: hidden` on the polygon itself. They make the browser flatten what's inside, so its edge and shadow and the shapes on it lose their height.

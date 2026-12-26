@@ -19,6 +19,7 @@ const sidebars: SidebarsConfig = {
       items: [
         "components/isometric",
         "components/isometric-plane",
+        "components/isometric-polygon",
         "components/isometric-cube",
         "components/isometric-grid",
         "components/isometric-ball",

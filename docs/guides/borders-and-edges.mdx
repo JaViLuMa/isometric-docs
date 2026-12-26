@@ -9,7 +9,7 @@ import { sideBordersSample } from "@site/src/features/examples/samples/side-bord
 
 ## Borders
 
-`border` outlines a plane, or each side of a cube, pyramid, ramp, roof or prism:
+`border` outlines a plane or a polygon, or each side of a cube, pyramid, ramp, roof or prism:
 
 <Example sample={bordersSample} />
 
@@ -21,7 +21,7 @@ import { sideBordersSample } from "@site/src/features/examples/samples/side-bord
 
 Set a `size`, or the border won't show.
 
-On a shape with sides, the border is drawn 20% darker than its `color`, and only on the sides. Other elements inside the shape don't get one. A plane's border has exactly the color you give it.
+On cubes, pyramids, ramps, roofs and prisms, the border is drawn 20% darker than its `color`, and only on the sides. Other elements inside the shape don't get one. The border of a plane or a polygon has exactly the color you give it.
 
 Borders are drawn inside the shape and don't change its size.
 
@@ -41,7 +41,7 @@ The sides of a cube don't have this option. They are rectangles, so a CSS `borde
 
 ## Edges
 
-`edge` draws a second layer under a plane, which makes it look thick:
+`edge` draws a second layer under a plane or a polygon, which makes it look thick:
 
 <Example sample={edgesSample} />
 
@@ -52,6 +52,6 @@ The sides of a cube don't have this option. They are rectangles, so a CSS `borde
 
 Set a `depth`, or the edge won't show. The edge is drawn 20% darker than its `color`.
 
-It's a copy of the plane's outline placed `depth` below it, with nothing in between. A deep edge starts to look like a separate plane, so use a [cube](../components/isometric-cube.mdx), a [cylinder](../components/isometric-cylinder.mdx) or a [prism](../components/isometric-prism.mdx) for anything tall.
+It's a copy of the shape's outline placed `depth` below it, with nothing in between. A deep edge starts to look like a separate plane, so use a [cube](../components/isometric-cube.mdx), a [cylinder](../components/isometric-cylinder.mdx) or a [prism](../components/isometric-prism.mdx) for anything tall.
 
-Only planes have an `edge`.
+Only planes and polygons have an `edge`.

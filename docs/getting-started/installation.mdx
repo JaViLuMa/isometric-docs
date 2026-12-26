@@ -57,6 +57,7 @@ Each component has its own import path, so your bundle only includes the ones yo
 | --- | --- |
 | `isometric-react/isometric` | `Isometric` |
 | `isometric-react/isometric-plane` | `IsometricPlane` |
+| `isometric-react/isometric-polygon` | `IsometricPolygon` |
 | `isometric-react/isometric-cube` | `IsometricCube`, which includes `IsometricCube.Side` |
 | `isometric-react/isometric-grid` | `IsometricGrid` |
 | `isometric-react/isometric-ball` | `IsometricBall` |
@@ -65,6 +66,7 @@ Each component has its own import path, so your bundle only includes the ones yo
 | `isometric-react/isometric-ramp` | `IsometricRamp`, which includes `IsometricRamp.Side` |
 | `isometric-react/isometric-roof` | `IsometricRoof`, which includes `IsometricRoof.Side` |
 | `isometric-react/isometric-prism` | `IsometricPrism`, which includes `IsometricPrism.Side` |
+| `isometric-react/isometric-cell` | [`getCellPosition`](../guides/positioning.mdx#line-shapes-up-on-a-grid), `Cell` |
 | `isometric-react/isometric.css` | The stylesheet |
 
 Nothing is exported from `isometric-react` itself.
@@ -75,8 +77,9 @@ Nothing is exported from `isometric-react` itself.
 
 | Import from | What it exports |
 | --- | --- |
-| `isometric-angular` | `Isometric` and the shared [types](../api/types.mdx) |
+| `isometric-angular` | `Isometric`, [`getCellPosition`](../guides/positioning.mdx#line-shapes-up-on-a-grid) and the shared [types](../api/types.mdx) |
 | `isometric-angular/isometric-plane` | `IsometricPlane`, `PlaneOrientation`, `PlaneShape` |
+| `isometric-angular/isometric-polygon` | `IsometricPolygon`, `PlaneOrientation` |
 | `isometric-angular/isometric-cube` | `IsometricCube`, `IsometricCubeSide`, `CubeSides` |
 | `isometric-angular/isometric-grid` | `IsometricGrid` |
 | `isometric-angular/isometric-ball` | `IsometricBall` |

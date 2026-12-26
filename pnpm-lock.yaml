@@ -210,11 +210,11 @@ importers:
         specifier: ^2.1.1
         version: 2.1.1
       isometric-core:
-        specifier: ^1.7.0
-        version: 1.7.0
+        specifier: ^1.9.0
+        version: 1.9.0
       isometric-react:
-        specifier: ^2.7.0
-        version: 2.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^2.9.0
+        version: 2.9.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       prism-react-renderer:
         specifier: ^2.3.0
         version: 2.4.1(react@19.3.1)
@@ -262,8 +262,8 @@ importers:
         specifier: ^19.2.3
         version: 19.3.0(@types/react@19.3.4)
       isometric-angular:
-        specifier: ^1.6.0
-        version: 1.6.0(@angular/common@21.2.28(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@7.8.2))
+        specifier: ^1.8.0
+        version: 1.8.0(@angular/common@21.2.28(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@7.8.2))
       rxjs:
         specifier: ~7.8.0
         version: 7.8.2
@@ -3766,17 +3766,17 @@ packages:
     resolution: {integrity: sha512-WhB9zCku7EGTj/HQQRz5aUQEUeoQZH2bWcltRErOpymJ4boYE6wL9Tbr23krRPSZ+C5zqNSrSw+Cc7sZZ4b7vg==}
     engines: {node: '>=0.10.0'}
 
-  isometric-angular@1.6.0:
-    resolution: {integrity: sha512-/6hmed8o5U2Tn6IBmkdywx+bgS67AOzj8zszr3hOnj8c3EvPRtXtX/cZ8uZR1AfIbRgamp0WV3hzcdtsN7I82g==}
+  isometric-angular@1.8.0:
+    resolution: {integrity: sha512-9BmrYnPU+Nr5b3zsOEgHAxEsEyas6+Vjd3aHLAdg61DXHdcTUdWa43sB8aJECsFOWwuxFyeu6qY8x1QLThjJBQ==}
     peerDependencies:
       '@angular/common': ^21.2.0
       '@angular/core': ^21.2.0
 
-  isometric-core@1.7.0:
-    resolution: {integrity: sha512-UAETIFEAOs5Rv8PJnTVInfcFQ+mAAUt3VdlP4BBkuOBt4KtSwW/L3RTfw8ux3MYYhPZ+WsUeCsilpQ4YyJ2oiw==}
+  isometric-core@1.9.0:
+    resolution: {integrity: sha512-hK/Lxsrha4LYiFRsSK1EhXBPw7kPyFlPC6w6cByfm2x42CVtIKU6gTcg6uTkO5lr68YTPVQyLRcYg70h5cWm9w==}
 
-  isometric-react@2.7.0:
-    resolution: {integrity: sha512-qNV5ujPMWSlu3MFFsjMY5M18dQaQWBTjM/RJrtSufHwZKl8phluXXXwJ5pANM9eozfTAuDw/0CnKpDzrBUnGag==}
+  isometric-react@2.9.0:
+    resolution: {integrity: sha512-2z6IUpjauJbnEEOzWKg7946JhIbZhkOX3t2VwqZVoidlT3In72+0gF4M4Q55RftxraUNzz7xbdzCoRjWGTumlA==}
     peerDependencies:
       react: ^19.2.1
       react-dom: ^19.2.1
@@ -10672,21 +10672,21 @@ snapshots:
 
   isobject@3.0.1: {}
 
-  isometric-angular@1.6.0(@angular/common@21.2.28(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@7.8.2)):
+  isometric-angular@1.8.0(@angular/common@21.2.28(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@7.8.2)):
     dependencies:
       '@angular/common': 21.2.28(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2)
       '@angular/core': 21.2.28(@angular/compiler@21.2.28)(rxjs@7.8.2)
-      isometric-core: 1.7.0
+      isometric-core: 1.9.0
       tslib: 2.9.1
 
-  isometric-core@1.7.0:
+  isometric-core@1.9.0:
     dependencies:
       csstype: 3.2.4
 
-  isometric-react@2.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  isometric-react@2.9.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       clsx: 2.1.1
-      isometric-core: 1.7.0
+      isometric-core: 1.9.0
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
